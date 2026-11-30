@@ -58,6 +58,13 @@ export const services: Service[] = [
 		shortDescription: m.service_it_maintenance_short(),
 		image: "/images/services/mantemento-informatico.webp",
 		href: "/servizos/mantemento-informatico",
+		featured: false
+	},
+	{
+		title: m.service_console_title(),
+		shortDescription: m.service_console_short(),
+		image: "/images/services/mantemento-reparacion-consolas.jpg",
+		href: "/servizos/mantemento-reparacion-consolas",
 		featured: true
 	}
 ];

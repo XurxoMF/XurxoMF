@@ -39,7 +39,7 @@ const DEFAULT_OVERLAP = 0.12;
  * Reveals one or more groups of content with a shared responsive motion language.
  * Horizontal desktop entrances become shorter upward entrances below the `lg` breakpoint.
  */
-export function contentReveal({ steps, start = "top 80%", duration = DEFAULT_DURATION, overlap = DEFAULT_OVERLAP }: ContentRevealOptions) {
+export function contentReveal({ steps, start = "top 85%", duration = DEFAULT_DURATION, overlap = DEFAULT_OVERLAP }: ContentRevealOptions) {
 	return (node: AnimateInViewElement) => {
 		const transitions = createTransitionSuspension();
 		const cleanup = animateInView({
@@ -115,7 +115,7 @@ export function contentReveal({ steps, start = "top 80%", duration = DEFAULT_DUR
 export function contentRevealEach({
 	target,
 	direction = "up",
-	start = "top 80%",
+	start = "top 85%",
 	duration = DEFAULT_DURATION,
 	distance = DEFAULT_DESKTOP_DISTANCE,
 	stagger = DEFAULT_STAGGER
