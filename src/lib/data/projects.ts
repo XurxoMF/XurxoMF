@@ -21,6 +21,7 @@ export type Project = {
 	href?: RouteId;
 	externalLinks: ProjectLink[];
 	featured: boolean;
+	hidden?: boolean;
 };
 
 export const projects: Project[] = [
@@ -161,3 +162,5 @@ export const projects: Project[] = [
 		featured: false
 	}
 ];
+
+export const publicProjects = projects.filter((project) => !project.hidden);

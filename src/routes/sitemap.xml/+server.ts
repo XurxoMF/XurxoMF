@@ -1,16 +1,16 @@
 import type { RequestHandler } from "./$types";
 
-import { projects } from "#lib/data/projects.ts";
-import { services } from "#lib/data/services.ts";
+import { publicProjects } from "#lib/data/projects.ts";
+import { publicServices } from "#lib/data/services.ts";
 import { baseLocale, localizeHref, locales } from "#lib/paraglide/runtime.js";
 
 const siteOrigin = "https://xurxomf.com";
 const paths = [
 	"/",
 	"/servizos",
-	...services.map((service) => service.href),
+	...publicServices.map((service) => service.href),
 	"/proxectos",
-	...projects.flatMap((project) => (project.href ? [project.href] : [])),
+	...publicProjects.flatMap((project) => (project.href ? [project.href] : [])),
 	"/privacidade",
 	"/cookies",
 	"/aviso-legal"

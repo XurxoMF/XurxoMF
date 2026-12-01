@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { resolve } from "$app/paths";
 
-	import { services } from "#lib/data/services.ts";
+	import { publicServices } from "#lib/data/services.ts";
 	import SeoHead from "#lib/seo-head.svelte";
 	import { toResolvablePath } from "#lib/site/routing.ts";
 	import { contentReveal, contentRevealEach } from "#lib/motion/content-reveal.ts";
@@ -16,9 +16,9 @@
 
 	const SERVICES_PER_PAGE = 9;
 	let page = $state(1);
-	let visibleServices = $derived(services.slice((page - 1) * SERVICES_PER_PAGE, page * SERVICES_PER_PAGE));
-	let rangeStart = $derived(services.length === 0 ? 0 : (page - 1) * SERVICES_PER_PAGE + 1);
-	let rangeEnd = $derived(Math.min(page * SERVICES_PER_PAGE, services.length));
+	let visibleServices = $derived(publicServices.slice((page - 1) * SERVICES_PER_PAGE, page * SERVICES_PER_PAGE));
+	let rangeStart = $derived(publicServices.length === 0 ? 0 : (page - 1) * SERVICES_PER_PAGE + 1);
+	let rangeEnd = $derived(Math.min(page * SERVICES_PER_PAGE, publicServices.length));
 </script>
 
 <SeoHead title={m.services_meta_title()} description={m.services_meta_description()} />
@@ -29,7 +29,7 @@
 			<p class="text-sm font-semibold tracking-widest text-primary uppercase">{m.services_kicker()}</p>
 			<Typography.H1 id="services-heading" class="mt-4">{m.services_title()}</Typography.H1>
 			<Typography.Leading class="mt-5 max-w-2xl text-muted-foreground">{m.services_description()}</Typography.Leading>
-			<p class="mt-6 text-sm font-medium text-muted-foreground">{m.services_count({ count: services.length })}</p>
+			<p class="mt-6 text-sm font-medium text-muted-foreground">{m.services_count({ count: publicServices.length })}</p>
 		</div>
 
 		{#key page}
@@ -58,13 +58,13 @@
 			</div>
 		{/key}
 
-		{#if services.length > SERVICES_PER_PAGE}
+		{#if publicServices.length > SERVICES_PER_PAGE}
 			<div {@attach contentReveal({ steps: [{ target: "children", stagger: 0.08 }] })} class="mt-12 grid gap-4 border-t pt-8">
 				<p class="text-center text-sm text-muted-foreground" aria-live="polite">
-					{m.services_range({ start: rangeStart, end: rangeEnd, total: services.length })}
+					{m.services_range({ start: rangeStart, end: rangeEnd, total: publicServices.length })}
 				</p>
 
-				<Pagination.Root count={services.length} perPage={SERVICES_PER_PAGE} bind:page>
+				<Pagination.Root count={publicServices.length} perPage={SERVICES_PER_PAGE} bind:page>
 					{#snippet children({ pages, currentPage })}
 						<Pagination.Content>
 							<Pagination.Item><Pagination.Previous /></Pagination.Item>

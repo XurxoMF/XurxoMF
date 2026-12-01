@@ -2,8 +2,8 @@
 	import { resolve } from "$app/paths";
 
 	import { contact } from "#lib/data/contact.ts";
-	import { projects } from "#lib/data/projects.ts";
-	import { services, type Service } from "#lib/data/services.ts";
+	import { publicProjects } from "#lib/data/projects.ts";
+	import { publicServices, type Service } from "#lib/data/services.ts";
 	import SeoHead from "#lib/seo-head.svelte";
 	import { toResolvablePath } from "#lib/site/routing.ts";
 	import { contentReveal, contentRevealEach } from "#lib/motion/content-reveal.ts";
@@ -19,7 +19,7 @@
 	import * as Typography from "#lib/components/ui/typography/index.ts";
 
 	const serviceAreas = ["Salvaterra de Miño", "Salceda de Caselas", "Vigo", "O Porriño", "Tui", "Ponteareas", "Galicia"];
-	const featuredServices = services.filter((service) => service.featured).slice(0, 6);
+	const featuredServices = publicServices.filter((service) => service.featured).slice(0, 6);
 	const professionalServiceSchema = {
 		"@context": "https://schema.org",
 		"@type": "ProfessionalService",
@@ -36,7 +36,7 @@
 			addressCountry: "ES"
 		},
 		areaServed: serviceAreas.map((name) => ({ "@type": name === "Galicia" ? "AdministrativeArea" : "City", name })),
-		serviceType: services.map((service) => service.title),
+		serviceType: publicServices.map((service) => service.title),
 		audience: [{ "@type": "BusinessAudience" }, { "@type": "PeopleAudience" }],
 		sameAs: [contact.socials.linkedin.href, contact.socials.instagram.href, contact.socials.facebook.href]
 	};
@@ -282,7 +282,7 @@
 		</div>
 
 		<div data-home-projects-grid {@attach contentRevealEach({ target: "children", stagger: 0.08 })} class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-			{#each projects.filter((project) => project.featured).slice(0, 6) as project, index (project.title)}
+			{#each publicProjects.filter((project) => project.featured).slice(0, 6) as project, index (project.title)}
 				<ProjectCard.Root {project} number={index + 1} />
 			{/each}
 		</div>

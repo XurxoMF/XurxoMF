@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { projects } from "#lib/data/projects.ts";
+	import { publicProjects } from "#lib/data/projects.ts";
 	import SeoHead from "#lib/seo-head.svelte";
 	import { contentReveal, contentRevealEach } from "#lib/motion/content-reveal.ts";
 	import * as m from "#lib/paraglide/messages.js";
@@ -50,7 +50,7 @@
 		{ question: m.service_apps_faq_5_question(), answer: m.service_apps_faq_5_answer() },
 		{ question: m.service_apps_faq_6_question(), answer: m.service_apps_faq_6_answer() }
 	];
-	const relatedProjects = projects.filter((project) => ["/proxectos/vs-launcher", "/proxectos/xvelte"].includes(project.href ?? ""));
+	const relatedProjects = publicProjects.filter((project) => ["/proxectos/vs-launcher", "/proxectos/xvelte"].includes(project.href ?? ""));
 	const structuredData = {
 		"@context": "https://schema.org",
 		"@graph": [

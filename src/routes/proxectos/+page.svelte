@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { projects } from "#lib/data/projects.ts";
+	import { publicProjects } from "#lib/data/projects.ts";
 	import SeoHead from "#lib/seo-head.svelte";
 	import { contentReveal, contentRevealEach } from "#lib/motion/content-reveal.ts";
 	import * as m from "#lib/paraglide/messages.js";
@@ -12,9 +12,9 @@
 	const PROJECTS_PER_PAGE = 9;
 
 	let page = $state(1);
-	let visibleProjects = $derived(projects.slice((page - 1) * PROJECTS_PER_PAGE, page * PROJECTS_PER_PAGE));
-	let rangeStart = $derived(projects.length === 0 ? 0 : (page - 1) * PROJECTS_PER_PAGE + 1);
-	let rangeEnd = $derived(Math.min(page * PROJECTS_PER_PAGE, projects.length));
+	let visibleProjects = $derived(publicProjects.slice((page - 1) * PROJECTS_PER_PAGE, page * PROJECTS_PER_PAGE));
+	let rangeStart = $derived(publicProjects.length === 0 ? 0 : (page - 1) * PROJECTS_PER_PAGE + 1);
+	let rangeEnd = $derived(Math.min(page * PROJECTS_PER_PAGE, publicProjects.length));
 </script>
 
 <SeoHead title={m.projects_meta_title()} description={m.projects_meta_description()} image="/images/projects/vs-launcher/main.webp" />
@@ -27,10 +27,10 @@
 			<Typography.Leading class="mt-5 max-w-2xl text-muted-foreground">
 				{m.projects_description()}
 			</Typography.Leading>
-			<p class="mt-6 text-sm font-medium text-muted-foreground">{m.projects_count({ count: projects.length })}</p>
+			<p class="mt-6 text-sm font-medium text-muted-foreground">{m.projects_count({ count: publicProjects.length })}</p>
 		</div>
 
-		{#if projects.length > 0}
+		{#if publicProjects.length > 0}
 			{#key page}
 				<div
 					id="lista-proxectos"
@@ -43,13 +43,13 @@
 				</div>
 			{/key}
 
-			{#if projects.length > PROJECTS_PER_PAGE}
+			{#if publicProjects.length > PROJECTS_PER_PAGE}
 				<div {@attach contentReveal({ steps: [{ target: "children", stagger: 0.08 }] })} class="mt-12 grid gap-4 border-t pt-8">
 					<p class="text-center text-sm text-muted-foreground" aria-live="polite">
-						{m.projects_range({ start: rangeStart, end: rangeEnd, total: projects.length })}
+						{m.projects_range({ start: rangeStart, end: rangeEnd, total: publicProjects.length })}
 					</p>
 
-					<Pagination.Root count={projects.length} perPage={PROJECTS_PER_PAGE} bind:page>
+					<Pagination.Root count={publicProjects.length} perPage={PROJECTS_PER_PAGE} bind:page>
 						{#snippet children({ pages, currentPage })}
 							<Pagination.Content>
 								<Pagination.Item><Pagination.Previous /></Pagination.Item>
