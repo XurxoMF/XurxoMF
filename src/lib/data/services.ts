@@ -59,7 +59,7 @@ export const services: Service[] = [
 		shortDescription: m.service_it_maintenance_short(),
 		image: "/images/services/mantemento-informatico.webp",
 		href: "/servizos/mantemento-informatico",
-		featured: true
+		featured: false
 	},
 	{
 		title: m.service_console_title(),
@@ -67,7 +67,7 @@ export const services: Service[] = [
 		image: "/images/services/mantemento-reparacion-consolas.jpg",
 		href: "/servizos/mantemento-reparacion-consolas",
 		featured: true,
-		hidden: true
+		hidden: false
 	}
 ];
 
