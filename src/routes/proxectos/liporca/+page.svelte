@@ -3,6 +3,7 @@
 	import { LiveIcon } from "#lib/icons.ts";
 	import * as m from "#lib/paraglide/messages.js";
 
+	import * as Ac2Banner from "#lib/components/site/ac2-banner/index.ts";
 	import * as ContactBanner from "#lib/components/site/contact-banner/index.ts";
 	import * as DetailHero from "#lib/components/site/detail-hero/index.ts";
 	import * as DualPathSection from "#lib/components/site/dual-path-section/index.ts";
@@ -96,6 +97,7 @@
 	</div>
 
 	<WtflowBanner.Root />
+	<Ac2Banner.Root class="pt-8 lg:pt-10" />
 
 	<div class="mx-auto w-full max-w-6xl px-6">
 		<ContactBanner.Root />
