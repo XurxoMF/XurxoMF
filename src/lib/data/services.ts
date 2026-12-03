@@ -64,7 +64,7 @@ export const services: Service[] = [
 	{
 		title: m.service_console_title(),
 		shortDescription: m.service_console_short(),
-		image: "/images/services/mantemento-reparacion-consolas.jpg",
+		image: "/images/services/mantemento-reparacion-consolas.webp",
 		href: "/servizos/mantemento-reparacion-consolas",
 		featured: true,
 		hidden: false

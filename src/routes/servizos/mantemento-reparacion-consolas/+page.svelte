@@ -56,13 +56,13 @@
 <SeoHead
 	title={`${m.service_console_title()} | XurxoMF`}
 	description={m.service_console_meta_description()}
-	image="/images/services/mantemento-reparacion-consolas.jpg"
+	image="/images/services/mantemento-reparacion-consolas.webp"
 	{structuredData}
 />
 
 <div class="overflow-x-clip">
 	<DetailHero.Root
-		image="/images/services/mantemento-reparacion-consolas.jpg"
+		image="/images/services/mantemento-reparacion-consolas.webp"
 		title={m.service_console_title()}
 		lead={m.service_console_lead()}
 		description={m.service_console_hero_description()}
