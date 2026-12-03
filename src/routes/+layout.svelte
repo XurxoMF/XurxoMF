@@ -78,7 +78,7 @@
 				aria-label={m.layout_home_label()}
 			>
 				<img src="/images/brands/xurxomf-logo.webp" alt="" width="32" height="32" class="size-8 object-contain" />
-				<span><span class="text-primary">X</span>urxo<span class="text-primary">MF</span></span>
+				<span>Xurxo<span class="text-primary">MF</span></span>
 			</a>
 
 			<nav class="hidden items-center gap-1 rounded-full border bg-card/80 p-1 shadow-sm md:flex" aria-label={m.layout_main_navigation()}>
