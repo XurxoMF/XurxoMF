@@ -9,7 +9,7 @@
 	import { contact } from "#lib/data/contact.ts";
 	import { toResolvablePath } from "#lib/site/routing.ts";
 
-	import { CheckIcon, ChevronDownIcon, MoonIcon, SidebarIcon, SunIcon } from "#lib/icons.ts";
+	import { CheckIcon, ChevronDownIcon, MoonIcon, SidebarIcon, StarIcon, SunIcon } from "#lib/icons.ts";
 	import * as m from "#lib/paraglide/messages.js";
 	import { baseLocale, getLocale, localizeHref, locales } from "#lib/paraglide/runtime.js";
 
@@ -237,7 +237,21 @@
 					<p class="mt-4 max-w-sm leading-7 text-muted-foreground">
 						{m.layout_footer_description()}
 					</p>
-					<p class="mt-5 flex items-center gap-2 text-sm font-medium">
+					<a
+						href={contact.review.href}
+						target="_blank"
+						rel="external noreferrer"
+						class="group mt-5 flex w-fit items-center gap-3 rounded-lg border bg-background/70 px-3 py-2.5 text-sm transition-colors hover:border-primary/40 hover:bg-background"
+					>
+						<span class="grid size-8 shrink-0 place-items-center rounded-md bg-warning/10 text-warning" aria-hidden="true">
+							<StarIcon class="size-4" />
+						</span>
+						<span class="grid gap-0.5">
+							<span class="text-xs text-muted-foreground">{m.layout_review_kicker()}</span>
+							<span class="font-medium underline-offset-4 group-hover:text-primary group-hover:underline">{m.layout_review_action()}</span>
+						</span>
+					</a>
+					<p class="mt-4 flex items-center gap-2 text-sm font-medium">
 						<span class="size-2 rounded-full bg-success" aria-hidden="true"></span>
 						{m.common_available()}
 					</p>

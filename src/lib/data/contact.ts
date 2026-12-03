@@ -10,6 +10,9 @@ export const contact = {
 		href: "tel:0034686571921"
 	},
 	location: m.contact_location_value(),
+	review: {
+		href: "https://g.page/r/CUp8gOcUnZQXECE/review"
+	},
 	socials: {
 		whatsapp: {
 			label: "WhatsApp",
