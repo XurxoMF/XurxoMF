@@ -232,7 +232,7 @@
 						class="inline-block text-2xl font-bold tracking-tight"
 						aria-label={m.layout_home_label()}
 					>
-						<span class="text-primary">X</span>urxo<span class="text-primary">MF</span>
+						Xurxo<span class="text-primary">MF</span>
 					</a>
 					<p class="mt-4 max-w-sm leading-7 text-muted-foreground">
 						{m.layout_footer_description()}

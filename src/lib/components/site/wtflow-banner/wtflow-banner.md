@@ -1,6 +1,6 @@
 # What The Flow Banner
 
-Banner compartido para acreditar os proxectos deseñados por What The Flow e programados por Xurxo MF.
+Banner compartido para acreditar os proxectos deseñados por What The Flow e programados por XurxoMF.
 
 ## Importación
 

@@ -17,7 +17,7 @@
 
 ## Traxectoria
 
-- Desde novembro de 2026 traballa por conta propia como desenvolvedor de software e técnico informático baixo a marca Xurxo MF.
+- Desde novembro de 2026 traballa por conta propia como desenvolvedor de software e técnico informático baixo a marca XurxoMF.
 - Entre febreiro e outubro de 2026 traballou en Power Natural Life. Creou e mantivo a súa nova tenda Shopify, xestionou Amazon Seller Central e tamén participou na preparación de pedidos, etiquetaxe e operativa de almacén.
 - Entre decembro de 2023 e xaneiro de 2025 traballou a tempo parcial en Atlantic C&C (AC2), prestando soporte de hardware e software e desenvolvendo sitios web con WordPress e React.
 - Entre setembro de 2021 e xuño de 2023 cursou o ciclo superior de Desenvolvemento de Aplicacións Web no IES Pazo da Mercé.
