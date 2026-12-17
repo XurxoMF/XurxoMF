@@ -116,6 +116,10 @@ export function animateInView(options: AnimateInViewOptions): Attachment<Animate
 						animation
 					});
 
+					// The timeline is already populated. Initialize its trigger here so a later
+					// attachment can't run its first refresh inside a different GSAP context.
+					if (options.timeline) scrollTrigger.refresh();
+
 					options.onCreate?.({ ...timelineContext, animation, scrollTrigger, reducedMotion });
 				}
 			);

@@ -327,6 +327,7 @@ The builder receives an empty paused timeline and this context:
 - The attachment runs only in the browser. It registers ScrollTrigger, then creates one GSAP context scoped to the attached element.
 - Direct mode creates one paused `gsap.fromTo()` tween. Timeline mode creates one paused timeline and synchronously calls the builder to populate it.
 - Under normal motion, one ScrollTrigger receives the attached node as `trigger` and the created tween or timeline as `animation`.
+- Timeline triggers calculate their initial positions before setup returns. This keeps the first refresh inside the owning GSAP context when several attachments mount together.
 - ScrollTrigger calculates start and end positions from normal document flow and updates animation state in sync with scrolling. It refreshes its measurements for supported resize and refresh events.
 - `scrub: true` maps animation progress directly to scroll progress. A numeric value adds catch-up smoothing in seconds.
 - `toggleActions` controls play, pause, resume, restart, reset, complete, and reverse behavior at the four directional boundaries when `scrub` is not controlling progress.
