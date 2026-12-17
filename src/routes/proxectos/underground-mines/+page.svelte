@@ -2,13 +2,13 @@
 	import SeoHead from "#lib/seo-head.svelte";
 	import * as m from "#lib/paraglide/messages.js";
 
-	import * as ContactBanner from "#lib/components/site/contact-banner/index.ts";
-	import * as DetailHero from "#lib/components/site/detail-hero/index.ts";
-	import * as DualPathSection from "#lib/components/site/dual-path-section/index.ts";
-	import * as FactsStrip from "#lib/components/site/facts-strip/index.ts";
-	import * as GallerySection from "#lib/components/site/gallery-section/index.ts";
-	import * as TechnicalSection from "#lib/components/site/technical-section/index.ts";
-	import * as WorkflowSection from "#lib/components/site/workflow-section/index.ts";
+	import * as ContactBanner from "#lib/site/contact-banner/index.ts";
+	import * as DetailHero from "#lib/site/detail-hero/index.ts";
+	import * as DualPathSection from "#lib/site/dual-path-section/index.ts";
+	import * as FactsStrip from "#lib/site/facts-strip/index.ts";
+	import * as GallerySection from "#lib/site/gallery-section/index.ts";
+	import * as TechnicalSection from "#lib/site/technical-section/index.ts";
+	import * as WorkflowSection from "#lib/site/workflow-section/index.ts";
 	import * as Badge from "#lib/components/ui/badge/index.ts";
 	import * as Button from "#lib/components/ui/button/index.ts";
 </script>

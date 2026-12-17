@@ -1,18 +1,18 @@
 <script lang="ts">
 	import { publicProjects } from "#lib/data/projects.ts";
 	import SeoHead from "#lib/seo-head.svelte";
-	import { contentReveal, contentRevealEach } from "#lib/motion/content-reveal.ts";
+	import { contentReveal } from "#lib/motion/content-reveal.ts";
 	import * as m from "#lib/paraglide/messages.js";
 	import { localizeHref } from "#lib/paraglide/runtime.js";
 
-	import * as ContactBanner from "#lib/components/site/contact-banner/index.ts";
-	import * as DetailHero from "#lib/components/site/detail-hero/index.ts";
-	import * as DualPathSection from "#lib/components/site/dual-path-section/index.ts";
-	import * as FaqSection from "#lib/components/site/faq-section/index.ts";
-	import * as ProblemSection from "#lib/components/site/problem-section/index.ts";
-	import * as ProjectCard from "#lib/components/site/project-card/index.ts";
-	import * as ServiceOverview from "#lib/components/site/service-overview/index.ts";
-	import * as WorkflowSection from "#lib/components/site/workflow-section/index.ts";
+	import * as ContactBanner from "#lib/site/contact-banner/index.ts";
+	import * as DetailHero from "#lib/site/detail-hero/index.ts";
+	import * as DualPathSection from "#lib/site/dual-path-section/index.ts";
+	import * as FaqSection from "#lib/site/faq-section/index.ts";
+	import * as ProblemSection from "#lib/site/problem-section/index.ts";
+	import * as ProjectCard from "#lib/site/project-card/index.ts";
+	import * as ServiceOverview from "#lib/site/service-overview/index.ts";
+	import * as WorkflowSection from "#lib/site/workflow-section/index.ts";
 	import * as Badge from "#lib/components/ui/badge/index.ts";
 	import * as Card from "#lib/components/ui/card/index.ts";
 	import * as Typography from "#lib/components/ui/typography/index.ts";
@@ -131,24 +131,19 @@
 			{steps}
 		/>
 
-		<section
-			{@attach contentReveal({
-				steps: [{ target: "[data-projects-heading] > *", stagger: 0.1 }]
-			})}
-			class="py-20 lg:py-28"
-		>
+		<section class="py-20 lg:py-28">
 			<div data-projects-heading class="mx-auto max-w-3xl text-center">
-				<p class="text-sm font-semibold tracking-widest text-primary uppercase">{m.service_ecommerce_projects_kicker()}</p>
-				<Typography.H2 class="mt-4 border-0">{m.service_ecommerce_projects_title()}</Typography.H2>
-				<Typography.P class="mx-auto mt-5 max-w-2xl text-muted-foreground">{m.service_ecommerce_projects_description()}</Typography.P>
+				<p {@attach contentReveal()} class="text-sm font-semibold tracking-widest text-primary uppercase">
+					{m.service_ecommerce_projects_kicker()}
+				</p>
+				<Typography.H2 {@attach contentReveal({ delay: 0.1 })} class="mt-4 border-0">{m.service_ecommerce_projects_title()}</Typography.H2>
+				<Typography.P {@attach contentReveal({ delay: 0.2 })} class="mx-auto mt-5 max-w-2xl text-muted-foreground">
+					{m.service_ecommerce_projects_description()}
+				</Typography.P>
 			</div>
-			<div
-				data-projects-grid
-				{@attach contentRevealEach({ target: "children", stagger: 0.08 })}
-				class="mx-auto mt-12 grid max-w-4xl gap-6 md:grid-cols-2"
-			>
+			<div data-projects-grid class="mx-auto mt-12 grid max-w-4xl gap-6 md:grid-cols-2">
 				{#each relatedProjects as project, index (project.title)}
-					<ProjectCard.Root {project} number={index + 1} />
+					<ProjectCard.Root {@attach contentReveal({ stagger: 0.08 })} {project} number={index + 1} />
 				{/each}
 			</div>
 		</section>

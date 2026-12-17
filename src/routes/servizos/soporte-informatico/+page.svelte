@@ -3,13 +3,13 @@
 	import * as m from "#lib/paraglide/messages.js";
 	import { localizeHref } from "#lib/paraglide/runtime.js";
 
-	import * as ContactBanner from "#lib/components/site/contact-banner/index.ts";
-	import * as DetailHero from "#lib/components/site/detail-hero/index.ts";
-	import * as DualPathSection from "#lib/components/site/dual-path-section/index.ts";
-	import * as FaqSection from "#lib/components/site/faq-section/index.ts";
-	import * as ProblemSection from "#lib/components/site/problem-section/index.ts";
-	import * as ServiceOverview from "#lib/components/site/service-overview/index.ts";
-	import * as WorkflowSection from "#lib/components/site/workflow-section/index.ts";
+	import * as ContactBanner from "#lib/site/contact-banner/index.ts";
+	import * as DetailHero from "#lib/site/detail-hero/index.ts";
+	import * as DualPathSection from "#lib/site/dual-path-section/index.ts";
+	import * as FaqSection from "#lib/site/faq-section/index.ts";
+	import * as ProblemSection from "#lib/site/problem-section/index.ts";
+	import * as ServiceOverview from "#lib/site/service-overview/index.ts";
+	import * as WorkflowSection from "#lib/site/workflow-section/index.ts";
 	import * as Badge from "#lib/components/ui/badge/index.ts";
 	import * as Card from "#lib/components/ui/card/index.ts";
 

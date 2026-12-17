@@ -3,13 +3,13 @@
 	import { LiveIcon } from "#lib/icons.ts";
 	import * as m from "#lib/paraglide/messages.js";
 
-	import * as CodeSection from "#lib/components/site/code-section/index.ts";
-	import * as ContactBanner from "#lib/components/site/contact-banner/index.ts";
-	import * as DetailHero from "#lib/components/site/detail-hero/index.ts";
-	import * as DualPathSection from "#lib/components/site/dual-path-section/index.ts";
-	import * as FactsStrip from "#lib/components/site/facts-strip/index.ts";
-	import * as NarrativeSection from "#lib/components/site/narrative-section/index.ts";
-	import * as WorkflowSection from "#lib/components/site/workflow-section/index.ts";
+	import * as CodeSection from "#lib/site/code-section/index.ts";
+	import * as ContactBanner from "#lib/site/contact-banner/index.ts";
+	import * as DetailHero from "#lib/site/detail-hero/index.ts";
+	import * as DualPathSection from "#lib/site/dual-path-section/index.ts";
+	import * as FactsStrip from "#lib/site/facts-strip/index.ts";
+	import * as NarrativeSection from "#lib/site/narrative-section/index.ts";
+	import * as WorkflowSection from "#lib/site/workflow-section/index.ts";
 	import * as Badge from "#lib/components/ui/badge/index.ts";
 	import * as Button from "#lib/components/ui/button/index.ts";
 

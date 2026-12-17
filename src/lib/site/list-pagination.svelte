@@ -2,6 +2,8 @@
 	import { page } from "$app/state";
 	import { SvelteURLSearchParams } from "svelte/reactivity";
 
+	import { contentReveal } from "#lib/motion/content-reveal.ts";
+
 	import { ChevronLeftIcon, ChevronRightIcon } from "#lib/icons.ts";
 	import * as m from "#lib/paraglide/messages.js";
 
@@ -18,7 +20,7 @@
 </script>
 
 <!-- eslint-disable svelte/no-navigation-without-resolve -- Query-only links keep the current localized pathname and base path. -->
-<Pagination.Root count={total} {perPage} page={current} data-sveltekit-reload>
+<Pagination.Root {@attach contentReveal({ delay: 0.08 })} count={total} {perPage} page={current}>
 	{#snippet children({ pages })}
 		<Pagination.Content>
 			<Pagination.Item>

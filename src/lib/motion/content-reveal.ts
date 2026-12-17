@@ -1,201 +1,160 @@
-import { animateInView } from "#lib/attachments/animate-in-view.ts";
-
-import type { AnimateInViewElement } from "#lib/attachments/animate-in-view.ts";
+import { gsap } from "gsap";
 
 export type ContentRevealDirection = "left" | "right" | "up";
 
-export type ContentRevealStep = {
-	target: string | "children";
+export type contentRevealOptions = {
 	direction?: ContentRevealDirection;
-	stagger?: number;
-	position?: number | string;
-	distance?: number;
-};
-
-export type ContentRevealOptions = {
-	steps: ContentRevealStep[];
-	start?: string;
-	duration?: number;
-	overlap?: number;
-};
-
-export type ContentRevealEachOptions = {
-	target: string | "children";
-	direction?: ContentRevealDirection;
-	start?: string;
+	trigger?: "self" | "parent";
+	viewportStart?: number;
+	delay?: number;
 	duration?: number;
 	distance?: number;
 	stagger?: number;
+};
+
+type RevealObserver = {
+	observer: IntersectionObserver;
+	listeners: Map<Element, (entry: IntersectionObserverEntry) => void>;
+	resize: () => void;
 };
 
 const DESKTOP_QUERY = "(min-width: 1024px)";
+const DEFAULT_VIEWPORT_START = 92;
 const DEFAULT_DESKTOP_DISTANCE = 48;
 const DEFAULT_MOBILE_DISTANCE = 24;
 const DEFAULT_DURATION = 0.72;
-const DEFAULT_STAGGER = 0.1;
-const DEFAULT_OVERLAP = 0.12;
+const revealObservers = new Map<number, RevealObserver>();
 
-/**
- * Reveals one or more groups of content with a shared responsive motion language.
- * Horizontal desktop entrances become shorter upward entrances below the `lg` breakpoint.
- */
-export function contentReveal({ steps, start = "top 85%", duration = DEFAULT_DURATION, overlap = DEFAULT_OVERLAP }: ContentRevealOptions) {
-	return (node: AnimateInViewElement) => {
-		const transitions = createTransitionSuspension();
-		const cleanup = animateInView({
-			reducedMotion: "finish",
-			scrollTrigger: {
-				start,
-				toggleActions: "none none none none",
-				invalidateOnRefresh: true,
-				onEnter: ({ animation }) => {
-					transitions.suspend();
-					animation?.restart(true);
-				},
-				onLeaveBack: ({ animation }) => {
-					transitions.suspend();
-					animation?.reverse();
-				}
-			},
-			timeline: (timeline, { node, select, gsap }) => {
-				let hasAnimation = false;
-
-				for (const step of steps) {
-					const targets = step.target === "children" ? Array.from(node.children) : select(step.target);
-					if (targets.length === 0) continue;
-
-					const direction = step.direction ?? "up";
-					const distance = step.distance ?? DEFAULT_DESKTOP_DISTANCE;
-					const position = step.position ?? (hasAnimation ? `<+=${overlap}` : 0);
-					const initialState = {
-						autoAlpha: 0,
-						x: () => getOffset(direction, distance).x,
-						y: () => getOffset(direction, distance).y
-					};
-
-					transitions.add(targets);
-					transitions.suspend();
-					gsap.set(targets, initialState);
-
-					timeline.fromTo(
-						targets,
-						initialState,
-						{
-							autoAlpha: 1,
-							x: 0,
-							y: 0,
-							duration,
-							ease: "power3.out",
-							stagger: step.stagger ?? DEFAULT_STAGGER,
-							immediateRender: false,
-							clearProps: "transform,opacity,visibility"
-						},
-						position
-					);
-
-					hasAnimation = true;
-				}
-
-				timeline.eventCallback("onComplete", transitions.restoreAfterFrame);
-				timeline.eventCallback("onReverseComplete", transitions.restoreAfterFrame);
-			}
-		})(node);
-
-		return () => {
-			transitions.restore();
-			cleanup?.();
-		};
-	};
-}
-
-/**
- * Reveals repeated content with one ScrollTrigger per item.
- * Items sharing a visual row keep a short stagger, while later rows wait until they enter the viewport.
- */
-export function contentRevealEach({
-	target,
+/** Reveals a single item, with an optional delay within its visual row. */
+export function contentReveal({
 	direction = "up",
-	start = "top 85%",
+	trigger = "self",
+	viewportStart = DEFAULT_VIEWPORT_START,
 	duration = DEFAULT_DURATION,
 	distance = DEFAULT_DESKTOP_DISTANCE,
-	stagger = DEFAULT_STAGGER
-}: ContentRevealEachOptions) {
-	return (node: AnimateInViewElement) => {
-		const targets = resolveTargets(node, target);
-		const rowIndexes = getRowIndexes(targets);
-		const suspensions = targets.map((item) => createTransitionSuspension([item]));
-		const cleanups = targets.map((item, index) => {
-			const transitions = suspensions[index];
-			transitions.suspend();
+	delay = 0,
+	stagger = 0
+}: contentRevealOptions = {}) {
+	return (node: HTMLElement) => {
+		if (typeof IntersectionObserver === "undefined") return;
+		const observed = trigger === "parent" ? node.parentElement : node;
+		if (!observed) return;
 
-			return animateInView({
-				from: {
-					autoAlpha: 0,
-					x: () => getOffset(direction, distance).x,
-					y: () => getOffset(direction, distance).y
-				},
-				to: {
+		const media = gsap.matchMedia();
+		media.add("(prefers-reduced-motion: no-preference)", () => {
+			const transitions = createTransitionSuspension(node);
+			transitions.suspend();
+			const offset = getOffset(direction, distance);
+			const animation = gsap.fromTo(
+				node,
+				{ autoAlpha: 0, ...offset },
+				{
 					autoAlpha: 1,
 					x: 0,
 					y: 0,
 					duration,
-					delay: rowIndexes[index] * stagger,
 					ease: "power3.out",
 					clearProps: "transform,opacity,visibility",
+					paused: true,
 					onComplete: transitions.restoreAfterFrame,
 					onReverseComplete: transitions.restoreAfterFrame
-				},
-				reducedMotion: "finish",
-				scrollTrigger: {
-					start,
-					toggleActions: "none none none none",
-					invalidateOnRefresh: true,
-					onEnter: ({ animation }) => {
-						transitions.suspend();
-						animation?.restart(true);
-					},
-					onLeaveBack: ({ animation }) => {
-						transitions.suspend();
-						animation?.reverse();
-					}
 				}
-			})(item);
+			);
+			let revealed = false;
+
+			const unobserve = observeReveal(observed, viewportStart, (entry) => {
+				if (entry.isIntersecting) {
+					if (revealed) return;
+					revealed = true;
+					transitions.suspend();
+					const entryDelay = delay + (stagger ? getRowIndex(node) * stagger : 0);
+					animation.delay(entryDelay).restart(true);
+				} else if (entry.boundingClientRect.bottom <= 0) {
+					if (revealed) return;
+					revealed = true;
+					animation.progress(1).pause();
+					transitions.restoreAfterFrame();
+				} else if (revealed && entry.boundingClientRect.top >= (entry.rootBounds?.bottom ?? window.innerHeight)) {
+					revealed = false;
+					transitions.suspend();
+					animation.reverse();
+				}
+			});
+
+			return () => {
+				unobserve();
+				transitions.restore();
+			};
 		});
 
-		return () => {
-			for (let index = 0; index < cleanups.length; index += 1) {
-				suspensions[index].restore();
-				cleanups[index]?.();
-			}
-		};
+		return () => media.revert();
 	};
 }
 
-type TransitionSnapshot = {
-	element: AnimateInViewElement;
-	property: string;
-	priority: string;
-};
-
-function createTransitionSuspension(initialTargets: AnimateInViewElement[] = []) {
-	const snapshots = new Map<AnimateInViewElement, TransitionSnapshot>();
-	let restoreFrame: number | undefined;
-
-	function add(targets: unknown[]) {
-		for (const target of targets) {
-			if (!isAnimateInViewElement(target) || snapshots.has(target)) continue;
-
-			snapshots.set(target, {
-				element: target,
-				property: target.style.getPropertyValue("transition-property"),
-				priority: target.style.getPropertyPriority("transition-property")
-			});
+function observeReveal(node: HTMLElement, viewportStart: number, listener: (entry: IntersectionObserverEntry) => void) {
+	let group = revealObservers.get(viewportStart);
+	if (!group) {
+		const listeners: RevealObserver["listeners"] = new Map();
+		function createObserver() {
+			// Percentage root margins are relative to width. Calculate the height-based inset in pixels.
+			const bottomInset = document.documentElement.clientHeight * (1 - viewportStart / 100);
+			return new IntersectionObserver(
+				(entries) => {
+					for (const entry of entries) {
+						listeners.get(entry.target)?.(entry);
+					}
+				},
+				{ rootMargin: `0px 0px -${bottomInset}px 0px` }
+			);
 		}
+
+		const current = {
+			listeners,
+			observer: createObserver(),
+			resize: () => {
+				current.observer.disconnect();
+				current.observer = createObserver();
+				for (const element of listeners.keys()) current.observer.observe(element);
+			}
+		};
+		revealObservers.set(viewportStart, current);
+		window.addEventListener("resize", current.resize);
+		group = current;
 	}
+
+	const { listeners, resize } = group;
+	listeners.set(node, listener);
+	group.observer.observe(node);
+
+	return () => {
+		group.observer.unobserve(node);
+		listeners.delete(node);
+		if (listeners.size > 0) return;
+		group.observer.disconnect();
+		window.removeEventListener("resize", resize);
+		revealObservers.delete(viewportStart);
+	};
+}
+
+function getRowIndex(node: HTMLElement) {
+	// Layout offsets stay fixed while GSAP translates the items.
+	const row = node.offsetTop;
+	let index = 0;
+	for (let sibling = node.previousElementSibling; sibling instanceof HTMLElement; sibling = sibling.previousElementSibling) {
+		if (sibling.offsetTop !== row) break;
+		index += 1;
+	}
+	return index;
+}
+
+function createTransitionSuspension(element: HTMLElement) {
+	const property = element.style.getPropertyValue("transition-property");
+	const priority = element.style.getPropertyPriority("transition-property");
+	let restoreFrame: number | undefined;
 
 	function suspend() {
 		cancelScheduledRestore();
-		for (const { element } of snapshots.values()) element.style.setProperty("transition-property", "none", "important");
+		element.style.setProperty("transition-property", "none", "important");
 	}
 
 	function restore() {
@@ -218,35 +177,11 @@ function createTransitionSuspension(initialTargets: AnimateInViewElement[] = [])
 	}
 
 	function restoreProperties() {
-		for (const { element, property, priority } of snapshots.values()) {
-			if (property) element.style.setProperty("transition-property", property, priority);
-			else element.style.removeProperty("transition-property");
-		}
+		if (property) element.style.setProperty("transition-property", property, priority);
+		else element.style.removeProperty("transition-property");
 	}
 
-	add(initialTargets);
-
-	return { add, suspend, restore, restoreAfterFrame };
-}
-
-function resolveTargets(node: AnimateInViewElement, target: string | "children"): AnimateInViewElement[] {
-	const elements = target === "children" ? Array.from(node.children) : Array.from(node.querySelectorAll(target));
-	return elements.filter(isAnimateInViewElement);
-}
-
-function isAnimateInViewElement(element: unknown): element is AnimateInViewElement {
-	return element instanceof HTMLElement || element instanceof SVGElement;
-}
-
-function getRowIndexes(targets: AnimateInViewElement[]): number[] {
-	const rowCounts = new Map<number, number>();
-
-	return targets.map((target) => {
-		const row = Math.round(target.getBoundingClientRect().top / 4) * 4;
-		const index = rowCounts.get(row) ?? 0;
-		rowCounts.set(row, index + 1);
-		return index;
-	});
+	return { suspend, restore, restoreAfterFrame };
 }
 
 function getOffset(direction: ContentRevealDirection, distance: number) {
