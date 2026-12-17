@@ -89,7 +89,7 @@ export const projects: Project[] = [
 		},
 		href: "/proxectos/gallaecia-dots",
 		externalLinks: [{ label: "GitHub", href: "https://github.com/XurxoMF/gallaecia-dots" }],
-		featured: true
+		featured: false
 	},
 	{
 		title: "Liporca",
@@ -131,6 +131,20 @@ export const projects: Project[] = [
 		},
 		href: "/proxectos/power-natural-life",
 		externalLinks: [{ label: "Web", href: "https://powernaturallife.com/" }],
+		featured: true
+	},
+	{
+		title: "Mary Varela",
+		description: m.project_mary_varela_description(),
+		technologies: ["WordPress", "PHP", "JavaScript", "CSS"],
+		image: {
+			src: "/images/projects/mary-varela/hero.webp",
+			alt: m.mary_varela_hero_alt(),
+			width: 1440,
+			height: 810
+		},
+		href: "/proxectos/mary-varela",
+		externalLinks: [{ label: "Web", href: "https://maryvarela.com/" }],
 		featured: true
 	},
 	{
