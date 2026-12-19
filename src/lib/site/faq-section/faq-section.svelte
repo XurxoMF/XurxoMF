@@ -10,7 +10,6 @@
 </script>
 
 <script lang="ts">
-	import { contentReveal } from "#lib/motion/content-reveal.ts";
 	import * as m from "#lib/paraglide/messages.js";
 
 	import * as ProblemSection from "#lib/site/problem-section/index.ts";
@@ -21,7 +20,9 @@
 <ProblemSection.Root kicker={m.service_page_faq_kicker()} title={m.service_page_faq_title()} animateBody={false}>
 	<div class="grid gap-3">
 		{#each faqs as faq (faq.question)}
-			<details {@attach contentReveal({ direction: "right" })} class="rounded-xl border bg-card px-5 py-4 open:pb-5">
+			<details
+				class="animate-reveal-in rounded-xl border bg-card px-5 py-4 fade-in-0 open:pb-5 max-lg:slide-in-from-bottom-6 lg:slide-in-from-right-12"
+			>
 				<summary class="cursor-pointer font-semibold">{faq.question}</summary>
 				<p class="mt-3 leading-7 text-muted-foreground">{faq.answer}</p>
 			</details>

@@ -2,7 +2,6 @@
 	import type { PageProps } from "./$types";
 
 	import { publicProjects } from "#lib/data/projects.ts";
-	import { contentReveal } from "#lib/motion/content-reveal.ts";
 	import SeoHead from "#lib/seo-head.svelte";
 	import ListPagination from "#lib/site/list-pagination.svelte";
 
@@ -22,16 +21,25 @@
 <div class="mx-auto w-full max-w-6xl px-6">
 	<section class="py-20 lg:py-28" aria-labelledby="projects-heading">
 		<div class="max-w-3xl">
-			<p {@attach contentReveal({ direction: "left", viewportStart: 92 })} class="text-sm font-semibold tracking-widest text-primary uppercase">
+			<p
+				class="animate-reveal-in text-sm font-semibold tracking-widest text-primary uppercase fade-in-0 reveal-from-top-92 max-lg:slide-in-from-bottom-6 lg:slide-in-from-left-12"
+			>
 				{m.projects_kicker()}
 			</p>
-			<Typography.H1 {@attach contentReveal({ direction: "left", viewportStart: 92, delay: 0.1 })} id="projects-heading" class="mt-4">
+			<Typography.H1
+				id="projects-heading"
+				class="mt-4 animate-reveal-in animation-delay-100 fade-in-0 reveal-from-top-92 max-lg:slide-in-from-bottom-6 lg:slide-in-from-left-12"
+			>
 				{m.projects_title()}
 			</Typography.H1>
-			<Typography.Leading {@attach contentReveal({ direction: "left", viewportStart: 92, delay: 0.2 })} class="mt-5 max-w-2xl text-muted-foreground">
+			<Typography.Leading
+				class="mt-5 max-w-2xl animate-reveal-in text-muted-foreground animation-delay-200 fade-in-0 reveal-from-top-92 max-lg:slide-in-from-bottom-6 lg:slide-in-from-left-12"
+			>
 				{m.projects_description()}
 			</Typography.Leading>
-			<p {@attach contentReveal({ direction: "left", viewportStart: 92, delay: 0.3 })} class="mt-6 text-sm font-medium text-muted-foreground">
+			<p
+				class="mt-6 animate-reveal-in text-sm font-medium text-muted-foreground animation-delay-300 fade-in-0 reveal-from-top-92 max-lg:slide-in-from-bottom-6 lg:slide-in-from-left-12"
+			>
 				{m.projects_count({ count: total })}
 			</p>
 		</div>
@@ -39,13 +47,17 @@
 		{#if total > 0}
 			<div id="lista-proxectos" class="mt-12 grid scroll-mt-24 gap-6 md:grid-cols-2 lg:grid-cols-3">
 				{#each visibleProjects as project, index (project.title)}
-					<ProjectCard.Root {@attach contentReveal({ stagger: 0.08 })} {project} number={start + index + 1} />
+					<ProjectCard.Root
+						class="animate-reveal-in fade-in-0 slide-in-from-bottom-6 md:max-lg:nth-[2n]:animation-delay-80 lg:nth-[3n]:animation-delay-160 lg:nth-[3n+2]:animation-delay-80"
+						{project}
+						number={start + index + 1}
+					/>
 				{/each}
 			</div>
 
 			{#if lastPage > 1}
 				<div class="mt-12 grid gap-4 border-t pt-8">
-					<p {@attach contentReveal()} class="text-center text-sm text-muted-foreground" aria-live="polite">
+					<p class="animate-reveal-in text-center text-sm text-muted-foreground fade-in-0 slide-in-from-bottom-6" aria-live="polite">
 						{m.projects_range({ start: start + 1, end, total })}
 					</p>
 

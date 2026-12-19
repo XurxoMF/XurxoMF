@@ -102,15 +102,13 @@ All component paths are relative to `src/lib/components/ui`.
 
 Paths are relative to `src/lib/attachments`.
 
-- `animateInView` (`animate-in-view.ts`) — GSAP ScrollTrigger tweens and fully custom timelines with scoped targets,
-  scrub, pin, snap, reduced-motion policies, and automatic cleanup
 - `shortcut.ts`
 
 ## Hooks
 
 Paths are relative to `src/lib/hooks`.
 
-- `is-mobile.svelte.ts`
+- `is-size.svelte.ts` — reactive viewport size ranges (`IsXs` through `Is2xl`) matching configured Tailwind breakpoints, with inclusive `IsSmaller` and `IsGreater` helpers
 - `use-frecency.svelte.ts`
 - `use-highlighted-code.svelte.ts` — reactive streaming syntax highlighting with lazy access to every bundled Shiki language and alias plus ANSI and plain-text fallbacks
 - `use-markdown.svelte.ts` — pure and reactive CommonMark/GFM parsing to mdast with stable heading IDs and GitHub alert metadata
@@ -121,7 +119,7 @@ Paths are relative to `src/lib/hooks`.
 
 Paths are relative to `src/lib/styles`.
 
-- `animations.css` — composable entrance, exit, loop, disclosure, and caret animations with modular effects, finite or infinite repetition, animation-specific timing controls, and automatic reduced-motion handling
+- `animations.css` — composable entrance, exit, scroll-triggered reveal, scroll-driven scrub, loop, disclosure, and caret animations with modular effects, vertical and horizontal viewport thresholds, named shared scrub timelines, configurable animation ranges, finite or infinite repetition, animation-specific timing controls, and reduced-motion handling
 - `scroll-fade.css` — direction-aware, scroll-position-aware edge fades for overflowing content, with physical and logical directions, independent sizing, a static browser fallback, and right-to-left support
 - `shimmer.css` — a current-color text shimmer with configurable color, duration, spread, angle, repetition, direction, reduced-motion handling, and right-to-left support
 

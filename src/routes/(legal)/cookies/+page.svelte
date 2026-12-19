@@ -1,6 +1,5 @@
 <script lang="ts">
 	import SeoHead from "#lib/seo-head.svelte";
-	import { contentReveal } from "#lib/motion/content-reveal.ts";
 	import * as m from "#lib/paraglide/messages.js";
 </script>
 
@@ -8,16 +7,24 @@
 
 <article>
 	<header class="max-w-3xl border-b pb-10">
-		<p {@attach contentReveal({ direction: "left", viewportStart: 92 })} class="text-sm font-semibold tracking-widest text-primary uppercase">
+		<p
+			class="animate-reveal-in text-sm font-semibold tracking-widest text-primary uppercase fade-in-0 reveal-from-top-92 max-lg:slide-in-from-bottom-6 lg:slide-in-from-left-12"
+		>
 			{m.legal_information_kicker()}
 		</p>
-		<h1 {@attach contentReveal({ direction: "left", viewportStart: 92, delay: 0.1 })} class="mt-4 text-4xl font-bold tracking-tight sm:text-5xl">
+		<h1
+			class="mt-4 animate-reveal-in text-4xl font-bold tracking-tight animation-delay-100 fade-in-0 reveal-from-top-92 max-lg:slide-in-from-bottom-6 sm:text-5xl lg:slide-in-from-left-12"
+		>
 			{m.cookies_title()}
 		</h1>
-		<p {@attach contentReveal({ direction: "left", viewportStart: 92, delay: 0.2 })} class="mt-6 text-lg leading-8 text-muted-foreground">
+		<p
+			class="mt-6 animate-reveal-in text-lg leading-8 text-muted-foreground animation-delay-200 fade-in-0 reveal-from-top-92 max-lg:slide-in-from-bottom-6 lg:slide-in-from-left-12"
+		>
 			{m.cookies_intro()}
 		</p>
-		<p {@attach contentReveal({ direction: "left", viewportStart: 92, delay: 0.3 })} class="mt-5 text-sm text-muted-foreground">
+		<p
+			class="mt-5 animate-reveal-in text-sm text-muted-foreground animation-delay-300 fade-in-0 reveal-from-top-92 max-lg:slide-in-from-bottom-6 lg:slide-in-from-left-12"
+		>
 			{m.legal_last_updated()} <time datetime="2026-11-19">{m.legal_updated_date()}</time>
 		</p>
 	</header>
@@ -26,14 +33,14 @@
 		class="mt-12 space-y-12 leading-7 [&_a]:font-medium [&_a]:text-primary [&_a]:underline-offset-4 [&_a:hover]:underline [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:tracking-tight [&_li]:text-muted-foreground [&_p]:text-muted-foreground"
 	>
 		<section>
-			<h2 {@attach contentReveal()}>{m.cookies_definition_title()}</h2>
-			<p {@attach contentReveal({ delay: 0.08 })} class="mt-4">{m.cookies_definition_description()}</p>
+			<h2 class="animate-reveal-in fade-in-0 slide-in-from-bottom-6">{m.cookies_definition_title()}</h2>
+			<p class="mt-4 animate-reveal-in animation-delay-80 fade-in-0 slide-in-from-bottom-6">{m.cookies_definition_description()}</p>
 		</section>
 
 		<section>
-			<h2 {@attach contentReveal()}>{m.cookies_current_title()}</h2>
-			<p {@attach contentReveal({ delay: 0.08 })} class="mt-4">{m.cookies_current_description()}</p>
-			<div {@attach contentReveal({ delay: 0.16 })} class="mt-5 overflow-x-auto rounded-xl border">
+			<h2 class="animate-reveal-in fade-in-0 slide-in-from-bottom-6">{m.cookies_current_title()}</h2>
+			<p class="mt-4 animate-reveal-in animation-delay-80 fade-in-0 slide-in-from-bottom-6">{m.cookies_current_description()}</p>
+			<div class="mt-5 animate-reveal-in overflow-x-auto rounded-xl border animation-delay-160 fade-in-0 slide-in-from-bottom-6">
 				<table class="w-full min-w-2xl text-left text-sm">
 					<thead class="border-b bg-muted/50">
 						<tr>
@@ -68,28 +75,28 @@
 		</section>
 
 		<section>
-			<h2 {@attach contentReveal()}>{m.cookies_analytics_title()}</h2>
-			<p {@attach contentReveal({ delay: 0.08 })} class="mt-4">{m.cookies_analytics_description()}</p>
+			<h2 class="animate-reveal-in fade-in-0 slide-in-from-bottom-6">{m.cookies_analytics_title()}</h2>
+			<p class="mt-4 animate-reveal-in animation-delay-80 fade-in-0 slide-in-from-bottom-6">{m.cookies_analytics_description()}</p>
 		</section>
 
 		<section>
-			<h2 {@attach contentReveal()}>{m.cookies_legal_basis_title()}</h2>
-			<p {@attach contentReveal({ delay: 0.08 })} class="mt-4">{m.cookies_legal_basis_description()}</p>
+			<h2 class="animate-reveal-in fade-in-0 slide-in-from-bottom-6">{m.cookies_legal_basis_title()}</h2>
+			<p class="mt-4 animate-reveal-in animation-delay-80 fade-in-0 slide-in-from-bottom-6">{m.cookies_legal_basis_description()}</p>
 		</section>
 
 		<section>
-			<h2 {@attach contentReveal()}>{m.cookies_management_title()}</h2>
-			<p {@attach contentReveal({ delay: 0.08 })} class="mt-4">{m.cookies_management_description()}</p>
+			<h2 class="animate-reveal-in fade-in-0 slide-in-from-bottom-6">{m.cookies_management_title()}</h2>
+			<p class="mt-4 animate-reveal-in animation-delay-80 fade-in-0 slide-in-from-bottom-6">{m.cookies_management_description()}</p>
 		</section>
 
 		<section>
-			<h2 {@attach contentReveal()}>{m.cookies_changes_title()}</h2>
-			<p {@attach contentReveal({ delay: 0.08 })} class="mt-4">{m.cookies_changes_description()}</p>
+			<h2 class="animate-reveal-in fade-in-0 slide-in-from-bottom-6">{m.cookies_changes_title()}</h2>
+			<p class="mt-4 animate-reveal-in animation-delay-80 fade-in-0 slide-in-from-bottom-6">{m.cookies_changes_description()}</p>
 		</section>
 
 		<section>
-			<h2 {@attach contentReveal()}>{m.cookies_contact_title()}</h2>
-			<p {@attach contentReveal({ delay: 0.08 })} class="mt-4">
+			<h2 class="animate-reveal-in fade-in-0 slide-in-from-bottom-6">{m.cookies_contact_title()}</h2>
+			<p class="mt-4 animate-reveal-in animation-delay-80 fade-in-0 slide-in-from-bottom-6">
 				{m.cookies_contact_description()} <a href="mailto:xurxomf@xurxomf.com">xurxomf@xurxomf.com</a>.
 			</p>
 		</section>

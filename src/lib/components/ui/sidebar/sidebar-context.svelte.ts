@@ -2,7 +2,7 @@ import { createContext } from "svelte";
 
 import { SIDEBAR_KEYBOARD_SHORTCUT } from "./sidebar-constants";
 
-import { IsMobile } from "#lib/hooks/is-mobile.svelte.ts";
+import { IsSm, IsSmaller } from "#lib/hooks/is-size.svelte.ts";
 
 export type SidebarStateProps = {
 	/** Reactive desktop state owned by the provider. */
@@ -13,12 +13,12 @@ export type SidebarStateProps = {
 export class SidebarState {
 	readonly props: SidebarStateProps;
 	openMobile = $state(false);
-	#isMobile: IsMobile;
+	#isMobile: IsSmaller;
 	state = $derived.by(() => (this.open ? "expanded" : "collapsed"));
 
 	/** @param props - Reactive desktop state getter and setter. */
 	constructor(props: SidebarStateProps) {
-		this.#isMobile = new IsMobile();
+		this.#isMobile = new IsSmaller(IsSm);
 		this.props = props;
 	}
 
@@ -52,7 +52,7 @@ export class SidebarState {
 
 	/** Toggles the mobile drawer or desktop sidebar for the current viewport. */
 	toggle = () => {
-		return this.#isMobile.current ? (this.openMobile = !this.openMobile) : (this.open = !this.open);
+		return this.isMobile ? (this.openMobile = !this.openMobile) : (this.open = !this.open);
 	};
 }
 

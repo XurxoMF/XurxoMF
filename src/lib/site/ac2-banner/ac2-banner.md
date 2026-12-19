@@ -55,7 +55,7 @@ Todo o texto visible e a etiqueta accesible proceden de Paraglide e contan con v
 - `#lib/utils.ts` para combinar clases e expoñer a referencia.
 - `#lib/components/ui/button/index.ts` para o estilo da ligazón principal.
 - `#lib/components/ui/typography/index.ts` para o título e o parágrafo.
-- `#lib/motion/content-reveal.ts` para a entrada responsive e o tratamento de movemento reducido.
+- `#lib/styles/animations.css` para as entradas responsive e o tratamento de movemento reducido.
 - `/static/images/brands/atlantic-logo.webp` como recurso compartido da marca.
 
 ## Organización

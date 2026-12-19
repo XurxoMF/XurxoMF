@@ -1,7 +1,6 @@
 <script lang="ts">
 	import { publicProjects } from "#lib/data/projects.ts";
 	import SeoHead from "#lib/seo-head.svelte";
-	import { contentReveal } from "#lib/motion/content-reveal.ts";
 	import * as m from "#lib/paraglide/messages.js";
 	import { localizeHref } from "#lib/paraglide/runtime.js";
 
@@ -135,17 +134,23 @@
 
 		<section class="py-20 lg:py-28">
 			<div data-projects-heading class="mx-auto max-w-3xl text-center">
-				<p {@attach contentReveal()} class="text-sm font-semibold tracking-widest text-primary uppercase">
+				<p class="animate-reveal-in text-sm font-semibold tracking-widest text-primary uppercase fade-in-0 slide-in-from-bottom-6">
 					{m.service_automation_projects_kicker()}
 				</p>
-				<Typography.H2 {@attach contentReveal({ delay: 0.1 })} class="mt-4 border-0">{m.service_automation_projects_title()}</Typography.H2>
-				<Typography.P {@attach contentReveal({ delay: 0.2 })} class="mx-auto mt-5 max-w-2xl text-muted-foreground">
+				<Typography.H2 class="mt-4 animate-reveal-in border-0 animation-delay-100 fade-in-0 slide-in-from-bottom-6">
+					{m.service_automation_projects_title()}
+				</Typography.H2>
+				<Typography.P class="mx-auto mt-5 max-w-2xl animate-reveal-in text-muted-foreground animation-delay-200 fade-in-0 slide-in-from-bottom-6">
 					{m.service_automation_projects_description()}
 				</Typography.P>
 			</div>
 			<div data-projects-grid class="mt-12 grid gap-6 md:grid-cols-3">
 				{#each relatedProjects as project, index (project.title)}
-					<ProjectCard.Root {@attach contentReveal({ stagger: 0.08 })} {project} number={index + 1} />
+					<ProjectCard.Root
+						class="animate-reveal-in fade-in-0 slide-in-from-bottom-6 md:nth-[3n]:animation-delay-160 md:nth-[3n+2]:animation-delay-80"
+						{project}
+						number={index + 1}
+					/>
 				{/each}
 			</div>
 		</section>

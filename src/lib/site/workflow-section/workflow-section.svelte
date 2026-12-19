@@ -1,6 +1,4 @@
 <script lang="ts">
-	import { contentReveal } from "#lib/motion/content-reveal.ts";
-
 	import * as Typography from "#lib/components/ui/typography/index.ts";
 
 	type Step = { title: string; description: string };
@@ -10,12 +8,18 @@
 
 <section class="py-20 lg:py-28">
 	<div class="mx-auto max-w-3xl text-center">
-		<p {@attach contentReveal()} data-content-reveal-heading class="text-sm font-semibold tracking-widest text-primary uppercase">{kicker}</p>
-		<Typography.H2 {@attach contentReveal({ delay: 0.1 })} data-content-reveal-heading class="mt-4 border-0">{title}</Typography.H2>
+		<p
+			data-content-reveal-heading
+			class="animate-reveal-in text-sm font-semibold tracking-widest text-primary uppercase fade-in-0 slide-in-from-bottom-6"
+		>
+			{kicker}
+		</p>
+		<Typography.H2 data-content-reveal-heading class="mt-4 animate-reveal-in border-0 animation-delay-100 fade-in-0 slide-in-from-bottom-6">
+			{title}
+		</Typography.H2>
 		{#if description}<Typography.P
-				{@attach contentReveal({ delay: 0.2 })}
 				data-content-reveal-heading
-				class="mx-auto mt-5 max-w-2xl text-muted-foreground"
+				class="mx-auto mt-5 max-w-2xl animate-reveal-in text-muted-foreground animation-delay-200 fade-in-0 slide-in-from-bottom-6"
 			>
 				{description}
 			</Typography.P>{/if}
@@ -28,7 +32,18 @@
 		class:md:grid-cols-3={steps.length === 3}
 	>
 		{#each steps as step, index (step.title)}
-			<li {@attach contentReveal({ stagger: 0.12 })} data-content-reveal-step class="relative">
+			<li
+				data-content-reveal-step
+				class={[
+					"relative",
+					"animate-reveal-in fade-in-0 slide-in-from-bottom-6",
+					steps.length === 4
+						? "md:max-lg:nth-[2n]:animation-delay-120 lg:nth-[4n]:animation-delay-360 lg:nth-[4n+2]:animation-delay-120 lg:nth-[4n+3]:animation-delay-240"
+						: steps.length === 3
+							? "md:nth-[3n]:animation-delay-240 md:nth-[3n+2]:animation-delay-120"
+							: ""
+				]}
+			>
 				{#if index < steps.length - 1}
 					<div
 						class="pointer-events-none absolute top-7 left-1/2 hidden w-[calc(100%+2rem)] border-t border-dashed lg:block"

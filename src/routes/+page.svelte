@@ -6,7 +6,6 @@
 	import { publicServices, type Service } from "#lib/data/services.ts";
 	import SeoHead from "#lib/seo-head.svelte";
 	import { toResolvablePath } from "#lib/site/routing.ts";
-	import { contentReveal } from "#lib/motion/content-reveal.ts";
 	import * as m from "#lib/paraglide/messages.js";
 	import { localizeHref } from "#lib/paraglide/runtime.js";
 
@@ -44,9 +43,8 @@
 
 {#snippet heroService(number: string, title: string, detail: string)}
 	<div
-		{@attach contentReveal({ direction: "right", viewportStart: 92, delay: 0.12 })}
 		data-home-hero-service
-		class="grid grid-cols-[auto_1fr] gap-4 rounded-2xl border bg-card p-5 text-card-foreground shadow-sm lg:min-h-28 lg:items-center"
+		class="grid animate-reveal-in grid-cols-[auto_1fr] gap-4 rounded-2xl border bg-card p-5 text-card-foreground shadow-sm animation-delay-120 fade-in-0 reveal-from-top-92 max-lg:slide-in-from-bottom-6 lg:min-h-28 lg:items-center lg:slide-in-from-right-12"
 	>
 		<span class="font-mono text-sm text-primary">{number}</span>
 		<div>
@@ -57,7 +55,7 @@
 {/snippet}
 
 {#snippet careerEntry(date: string, title: string, organization: string, href: string, description: string, type: string)}
-	<Timeline.Item {@attach contentReveal({ direction: "right" })} role="listitem">
+	<Timeline.Item class="animate-reveal-in fade-in-0 max-lg:slide-in-from-bottom-6 lg:slide-in-from-right-12" role="listitem">
 		<Timeline.Separator aria-hidden="true" />
 		<Timeline.Content>
 			<div class="flex flex-wrap items-center gap-2">
@@ -74,7 +72,9 @@
 {/snippet}
 
 {#snippet serviceCard(number: string, service: Service)}
-	<Card.Root {@attach contentReveal({ stagger: 0.08 })} class="h-full">
+	<Card.Root
+		class="h-full animate-reveal-in fade-in-0 slide-in-from-bottom-6 sm:max-lg:nth-[2n]:animation-delay-80 lg:nth-[3n]:animation-delay-160 lg:nth-[3n+2]:animation-delay-80"
+	>
 		<img src={service.image} alt="" width="1672" height="941" loading="lazy" decoding="async" class="aspect-video w-full object-cover" />
 		<Card.Header>
 			<Card.Action><span class="font-mono text-sm text-primary">{number}</span></Card.Action>
@@ -95,47 +95,52 @@
 	<section id="sobre-min" class="scroll-mt-20">
 		<div class="grid min-h-[calc(100svh-7rem)] items-center gap-14 py-16 lg:grid-cols-[1.15fr_0.85fr] lg:gap-20 lg:py-24">
 			<div class="max-w-3xl">
-				<Badge.Root {@attach contentReveal({ direction: "left", viewportStart: 92 })} data-home-hero-copy variant="success" class="mb-6">
+				<Badge.Root
+					data-home-hero-copy
+					variant="success"
+					class="mb-6 animate-reveal-in fade-in-0 reveal-from-top-92 max-lg:slide-in-from-bottom-6 lg:slide-in-from-left-12"
+				>
 					{m.common_available()}
 				</Badge.Root>
 
 				<Typography.H1
-					{@attach contentReveal({ direction: "left", viewportStart: 92, delay: 0.1 })}
 					data-home-hero-copy
-					class="text-5xl tracking-[-0.06em] sm:text-6xl lg:text-7xl"
+					class="animate-reveal-in text-5xl tracking-[-0.06em] animation-delay-100 fade-in-0 reveal-from-top-92 max-lg:slide-in-from-bottom-6 sm:text-6xl lg:text-7xl lg:slide-in-from-left-12"
 				>
 					{m.home_hero_title()}
 				</Typography.H1>
 
 				<Typography.Leading
-					{@attach contentReveal({ direction: "left", viewportStart: 92, delay: 0.2 })}
 					data-home-hero-copy
-					class="mt-5 max-w-2xl text-2xl font-semibold text-foreground sm:text-3xl"
+					class="mt-5 max-w-2xl animate-reveal-in text-2xl font-semibold text-foreground animation-delay-200 fade-in-0 reveal-from-top-92 max-lg:slide-in-from-bottom-6 sm:text-3xl lg:slide-in-from-left-12"
 				>
 					{m.home_hero_lead()}
 				</Typography.Leading>
 
 				<Typography.P
-					{@attach contentReveal({ direction: "left", viewportStart: 92, delay: 0.3 })}
 					data-home-hero-copy
-					class="mt-6 max-w-2xl text-lg text-muted-foreground"
+					class="mt-6 max-w-2xl animate-reveal-in text-lg text-muted-foreground animation-delay-300 fade-in-0 reveal-from-top-92 max-lg:slide-in-from-bottom-6 lg:slide-in-from-left-12"
 				>
 					{m.home_hero_description()}
 				</Typography.P>
 
 				<div data-home-hero-actions class="mt-8 flex flex-wrap gap-3">
 					<a
-						{@attach contentReveal({ direction: "left", viewportStart: 92, delay: 0.4 })}
 						href="#servizos"
-						class={Button.rootVariants({ size: "lg" })}
+						class={[
+							Button.rootVariants({ size: "lg", class: "transition-colors" }),
+							"animate-reveal-in animation-delay-400 fade-in-0 reveal-from-top-92 max-lg:slide-in-from-bottom-6 lg:slide-in-from-left-12"
+						]}
 					>
 						{m.home_view_services()}
 					</a>
 					<a
-						{@attach contentReveal({ direction: "left", viewportStart: 92, delay: 0.5 })}
 						href="#contacto"
 						rel="external"
-						class={Button.rootVariants({ variant: "outline", size: "lg" })}
+						class={[
+							Button.rootVariants({ variant: "outline", size: "lg", class: "transition-colors" }),
+							"animate-reveal-in animation-delay-500 fade-in-0 reveal-from-top-92 max-lg:slide-in-from-bottom-6 lg:slide-in-from-left-12"
+						]}
 					>
 						{m.home_contact_me()}
 					</a>
@@ -152,31 +157,54 @@
 		<div class="grid gap-10 py-20 lg:grid-cols-[0.7fr_1.3fr] lg:gap-20 lg:py-28">
 			<div class="lg:sticky lg:top-24 lg:self-start">
 				<p
-					{@attach contentReveal({ direction: "left" })}
 					data-home-about-heading
-					class="text-sm font-semibold tracking-widest text-primary uppercase"
+					class="animate-reveal-in text-sm font-semibold tracking-widest text-primary uppercase fade-in-0 max-lg:slide-in-from-bottom-6 lg:slide-in-from-left-12"
 				>
 					{m.nav_about()}
 				</p>
-				<Typography.H2 {@attach contentReveal({ direction: "left", delay: 0.11 })} data-home-about-heading class="mt-4 border-0">
+				<Typography.H2
+					data-home-about-heading
+					class="mt-4 animate-reveal-in border-0 animation-delay-110 fade-in-0 max-lg:slide-in-from-bottom-6 lg:slide-in-from-left-12"
+				>
 					{m.home_about_title()}
 				</Typography.H2>
 
 				<div data-home-about-badges class="mt-8 flex flex-wrap gap-2" aria-label={m.home_work_style()}>
-					<Badge.Root {@attach contentReveal({ direction: "left", delay: 0.12 })}>{m.home_badge_experience()}</Badge.Root>
-					<Badge.Root {@attach contentReveal({ direction: "left", delay: 0.19 })} variant="secondary">{m.home_badge_platforms()}</Badge.Root>
-					<Badge.Root {@attach contentReveal({ direction: "left", delay: 0.26 })} variant="secondary">{m.home_badge_clients()}</Badge.Root>
+					<Badge.Root class="animate-reveal-in animation-delay-120 fade-in-0 max-lg:slide-in-from-bottom-6 lg:slide-in-from-left-12">
+						{m.home_badge_experience()}
+					</Badge.Root>
+					<Badge.Root
+						class="animate-reveal-in animation-delay-190 fade-in-0 max-lg:slide-in-from-bottom-6 lg:slide-in-from-left-12"
+						variant="secondary"
+					>
+						{m.home_badge_platforms()}
+					</Badge.Root>
+					<Badge.Root
+						class="animate-reveal-in animation-delay-260 fade-in-0 max-lg:slide-in-from-bottom-6 lg:slide-in-from-left-12"
+						variant="secondary"
+					>
+						{m.home_badge_clients()}
+					</Badge.Root>
 				</div>
 			</div>
 
 			<div class="max-w-2xl">
-				<Typography.P {@attach contentReveal({ direction: "right", delay: 0.24 })} data-home-about-copy class="mt-5 text-muted-foreground">
+				<Typography.P
+					data-home-about-copy
+					class="mt-5 animate-reveal-in text-muted-foreground animation-delay-240 fade-in-0 max-lg:slide-in-from-bottom-6 lg:slide-in-from-right-12"
+				>
 					{m.home_about_paragraph_1()}
 				</Typography.P>
-				<Typography.P {@attach contentReveal({ direction: "right", delay: 0.34 })} data-home-about-copy class="mt-4 text-muted-foreground">
+				<Typography.P
+					data-home-about-copy
+					class="mt-4 animate-reveal-in text-muted-foreground animation-delay-340 fade-in-0 max-lg:slide-in-from-bottom-6 lg:slide-in-from-right-12"
+				>
 					{m.home_about_paragraph_2()}
 				</Typography.P>
-				<Typography.P {@attach contentReveal({ direction: "right", delay: 0.44 })} data-home-about-copy class="mt-4 text-muted-foreground">
+				<Typography.P
+					data-home-about-copy
+					class="mt-4 animate-reveal-in text-muted-foreground animation-delay-440 fade-in-0 max-lg:slide-in-from-bottom-6 lg:slide-in-from-right-12"
+				>
 					{m.home_about_paragraph_3()}
 				</Typography.P>
 			</div>
@@ -185,16 +213,21 @@
 		<div class="grid gap-12 py-20 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20 lg:py-28">
 			<div class="lg:sticky lg:top-24 lg:self-start">
 				<p
-					{@attach contentReveal({ direction: "left" })}
 					data-home-career-heading
-					class="text-sm font-semibold tracking-widest text-primary uppercase"
+					class="animate-reveal-in text-sm font-semibold tracking-widest text-primary uppercase fade-in-0 max-lg:slide-in-from-bottom-6 lg:slide-in-from-left-12"
 				>
 					{m.home_career_kicker()}
 				</p>
-				<Typography.H2 {@attach contentReveal({ direction: "left", delay: 0.1 })} data-home-career-heading class="mt-4 border-0">
+				<Typography.H2
+					data-home-career-heading
+					class="mt-4 animate-reveal-in border-0 animation-delay-100 fade-in-0 max-lg:slide-in-from-bottom-6 lg:slide-in-from-left-12"
+				>
 					{m.home_career_title()}
 				</Typography.H2>
-				<Typography.P {@attach contentReveal({ direction: "left", delay: 0.2 })} data-home-career-heading class="mt-4 text-muted-foreground">
+				<Typography.P
+					data-home-career-heading
+					class="mt-4 animate-reveal-in text-muted-foreground animation-delay-200 fade-in-0 max-lg:slide-in-from-bottom-6 lg:slide-in-from-left-12"
+				>
 					{m.home_career_description()}
 				</Typography.P>
 			</div>
@@ -250,25 +283,32 @@
 		<div class="mb-10 flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
 			<div class="max-w-2xl">
 				<p
-					{@attach contentReveal({ direction: "left" })}
 					data-home-services-heading
-					class="text-sm font-semibold tracking-widest text-primary uppercase"
+					class="animate-reveal-in text-sm font-semibold tracking-widest text-primary uppercase fade-in-0 max-lg:slide-in-from-bottom-6 lg:slide-in-from-left-12"
 				>
 					{m.nav_services()}
 				</p>
-				<Typography.H2 {@attach contentReveal({ direction: "left", delay: 0.1 })} data-home-services-heading class="mt-4 border-0">
+				<Typography.H2
+					data-home-services-heading
+					class="mt-4 animate-reveal-in border-0 animation-delay-100 fade-in-0 max-lg:slide-in-from-bottom-6 lg:slide-in-from-left-12"
+				>
 					{m.home_services_title()}
 				</Typography.H2>
-				<Typography.P {@attach contentReveal({ direction: "left", delay: 0.2 })} data-home-services-heading class="mt-4 text-muted-foreground">
+				<Typography.P
+					data-home-services-heading
+					class="mt-4 animate-reveal-in text-muted-foreground animation-delay-200 fade-in-0 max-lg:slide-in-from-bottom-6 lg:slide-in-from-left-12"
+				>
 					{m.home_services_description()}
 				</Typography.P>
 			</div>
 
 			<a
-				{@attach contentReveal({ direction: "right", delay: 0.12 })}
 				data-home-services-action
 				href={resolve(toResolvablePath(localizeHref("/servizos")))}
-				class={Button.rootVariants({ variant: "outline" })}
+				class={[
+					Button.rootVariants({ variant: "outline", class: "transition-colors" }),
+					"animate-reveal-in animation-delay-120 fade-in-0 max-lg:slide-in-from-bottom-6 lg:slide-in-from-right-12"
+				]}
 			>
 				{m.home_all_services()}
 			</a>
@@ -280,7 +320,10 @@
 			{/each}
 		</div>
 
-		<Typography.P {@attach contentReveal({ delay: 0.24 })} data-home-services-area class="mt-8 max-w-4xl text-muted-foreground">
+		<Typography.P
+			data-home-services-area
+			class="mt-8 max-w-4xl animate-reveal-in text-muted-foreground animation-delay-240 fade-in-0 slide-in-from-bottom-6"
+		>
 			{m.home_service_area()}
 		</Typography.P>
 	</section>
@@ -289,25 +332,32 @@
 		<div class="mb-10 flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
 			<div class="max-w-2xl">
 				<p
-					{@attach contentReveal({ direction: "left" })}
 					data-home-projects-heading
-					class="text-sm font-semibold tracking-widest text-primary uppercase"
+					class="animate-reveal-in text-sm font-semibold tracking-widest text-primary uppercase fade-in-0 max-lg:slide-in-from-bottom-6 lg:slide-in-from-left-12"
 				>
 					{m.nav_projects()}
 				</p>
-				<Typography.H2 {@attach contentReveal({ direction: "left", delay: 0.1 })} data-home-projects-heading class="mt-4 border-0">
+				<Typography.H2
+					data-home-projects-heading
+					class="mt-4 animate-reveal-in border-0 animation-delay-100 fade-in-0 max-lg:slide-in-from-bottom-6 lg:slide-in-from-left-12"
+				>
 					{m.home_projects_title()}
 				</Typography.H2>
-				<Typography.P {@attach contentReveal({ direction: "left", delay: 0.2 })} data-home-projects-heading class="mt-4 text-muted-foreground">
+				<Typography.P
+					data-home-projects-heading
+					class="mt-4 animate-reveal-in text-muted-foreground animation-delay-200 fade-in-0 max-lg:slide-in-from-bottom-6 lg:slide-in-from-left-12"
+				>
 					{m.home_projects_description()}
 				</Typography.P>
 			</div>
 
 			<a
-				{@attach contentReveal({ direction: "right", delay: 0.12 })}
 				data-home-projects-action
 				href={resolve(toResolvablePath(localizeHref("/proxectos")))}
-				class={Button.rootVariants({ variant: "outline" })}
+				class={[
+					Button.rootVariants({ variant: "outline", class: "transition-colors" }),
+					"animate-reveal-in animation-delay-120 fade-in-0 max-lg:slide-in-from-bottom-6 lg:slide-in-from-right-12"
+				]}
 			>
 				{m.home_all_projects()}
 			</a>
@@ -315,7 +365,11 @@
 
 		<div data-home-projects-grid class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
 			{#each publicProjects.filter((project) => project.featured).slice(0, 6) as project, index (project.title)}
-				<ProjectCard.Root {@attach contentReveal({ stagger: 0.08 })} {project} number={index + 1} />
+				<ProjectCard.Root
+					class="animate-reveal-in fade-in-0 slide-in-from-bottom-6 md:max-lg:nth-[2n]:animation-delay-80 lg:nth-[3n]:animation-delay-160 lg:nth-[3n+2]:animation-delay-80"
+					{project}
+					number={index + 1}
+				/>
 			{/each}
 		</div>
 	</section>

@@ -1,6 +1,5 @@
 <script lang="ts">
 	import type { Snippet } from "svelte";
-	import { contentReveal } from "#lib/motion/content-reveal.ts";
 
 	import * as Typography from "#lib/components/ui/typography/index.ts";
 
@@ -29,10 +28,13 @@
 
 <section class="grid items-center gap-12 py-20 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20 lg:py-28">
 	<figure
-		{@attach contentReveal({ direction: reverse ? "right" : "left" })}
 		data-content-reveal-media
 		class:lg:order-2={reverse}
-		class="overflow-hidden rounded-2xl border bg-card shadow-xl lg:sticky lg:top-24 lg:self-start"
+		class={[
+			"overflow-hidden rounded-2xl border bg-card shadow-xl lg:sticky lg:top-24 lg:self-start",
+			"animate-reveal-in fade-in-0 max-lg:slide-in-from-bottom-6",
+			reverse ? "lg:slide-in-from-right-12" : "lg:slide-in-from-left-12"
+		]}
 	>
 		<img
 			src={image}
@@ -47,23 +49,43 @@
 
 	<div class:lg:order-1={reverse}>
 		<p
-			{@attach contentReveal({ direction: reverse ? "left" : "right", delay: 0.12 })}
 			data-content-reveal-copy
-			class="text-sm font-semibold tracking-widest text-primary uppercase"
+			class={[
+				"text-sm font-semibold tracking-widest text-primary uppercase",
+				"animate-reveal-in animation-delay-120 fade-in-0 max-lg:slide-in-from-bottom-6",
+				reverse ? "lg:slide-in-from-left-12" : "lg:slide-in-from-right-12"
+			]}
 		>
 			{kicker}
 		</p>
-		<Typography.H2 {@attach contentReveal({ direction: reverse ? "left" : "right", delay: 0.22 })} data-content-reveal-copy class="mt-4 border-0">
+		<Typography.H2
+			data-content-reveal-copy
+			class={[
+				"mt-4 border-0",
+				"animate-reveal-in animation-delay-220 fade-in-0 max-lg:slide-in-from-bottom-6",
+				reverse ? "lg:slide-in-from-left-12" : "lg:slide-in-from-right-12"
+			]}
+		>
 			{title}
 		</Typography.H2>
 		<Typography.P
-			{@attach contentReveal({ direction: reverse ? "left" : "right", delay: 0.32 })}
 			data-content-reveal-copy
-			class="mt-5 text-muted-foreground"
+			class={[
+				"mt-5 text-muted-foreground",
+				"animate-reveal-in animation-delay-320 fade-in-0 max-lg:slide-in-from-bottom-6",
+				reverse ? "lg:slide-in-from-left-12" : "lg:slide-in-from-right-12"
+			]}
 		>
 			{description}
 		</Typography.P>
-		{#if children}<div {@attach contentReveal({ direction: reverse ? "left" : "right", delay: 0.24 })} data-content-reveal-extras class="mt-8">
+		{#if children}<div
+				data-content-reveal-extras
+				class={[
+					"mt-8",
+					"animate-reveal-in animation-delay-240 fade-in-0 max-lg:slide-in-from-bottom-6",
+					reverse ? "lg:slide-in-from-left-12" : "lg:slide-in-from-right-12"
+				]}
+			>
 				{@render children()}
 			</div>{/if}
 	</div>

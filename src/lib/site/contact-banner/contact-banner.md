@@ -32,7 +32,7 @@ Override native section attributes or layout classes when embedding it in anothe
 
 The component owns no mutable state. Contact destinations and visible email and telephone values come from `#lib/data/contact.ts`; changing that data updates every instance.
 
-The editorial copy and direct contact rows reveal from their visual sides on desktop. The social row enters from below as a single unit. Its footer provides a fixed reference for the entry and exit animations. Compact layouts use a short upward motion throughout, and reduced-motion users receive the completed state immediately.
+The editorial copy and direct contact rows reveal from their visual sides on desktop. The social row enters from below as a single unit. The browser tracks the position of the social row inside its footer. Compact layouts use a short upward motion throughout, and reduced-motion users receive the completed state immediately.
 
 ## Accessibility
 
@@ -44,7 +44,7 @@ All visible copy and accessible names use Paraglide messages in Galician, Spanis
 
 ## Dependencies
 
-Contact Banner composes the public Button, Card, and Typography units, semantic contact icons from `#lib/icons.ts`, the shared `cn` utility, `#lib/data/contact.ts`, and the application content-reveal preset. It requires the consuming application's existing theme tokens and global focus styles.
+Contact Banner composes the public Button, Card, and Typography units, semantic contact icons from `#lib/icons.ts`, the shared `cn` utility, `#lib/data/contact.ts`, and the xvelte `animate-reveal-in` utilities from `#lib/styles/animations.css`. It requires the consuming application's existing theme tokens and global focus styles.
 
 ## File organization
 
