@@ -21,7 +21,7 @@
 	<div class="grid gap-3">
 		{#each faqs as faq (faq.question)}
 			<details
-				class="animate-reveal-in rounded-xl border bg-card px-5 py-4 fade-in-0 open:pb-5 max-lg:slide-in-from-bottom-6 lg:slide-in-from-right-12"
+				class="animate-reveal-in rounded-xl border bg-card px-5 py-4 fade-in-0 reveal-from-top-90 open:pb-5 max-lg:slide-in-from-bottom-6 lg:slide-in-from-right-12"
 			>
 				<summary class="cursor-pointer font-semibold">{faq.question}</summary>
 				<p class="mt-3 leading-7 text-muted-foreground">{faq.answer}</p>

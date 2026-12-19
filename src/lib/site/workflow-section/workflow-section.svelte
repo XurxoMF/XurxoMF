@@ -10,16 +10,19 @@
 	<div class="mx-auto max-w-3xl text-center">
 		<p
 			data-content-reveal-heading
-			class="animate-reveal-in text-sm font-semibold tracking-widest text-primary uppercase fade-in-0 slide-in-from-bottom-6"
+			class="animate-reveal-in text-sm font-semibold tracking-widest text-primary uppercase fade-in-0 reveal-from-top-90 slide-in-from-bottom-6"
 		>
 			{kicker}
 		</p>
-		<Typography.H2 data-content-reveal-heading class="mt-4 animate-reveal-in border-0 animation-delay-100 fade-in-0 slide-in-from-bottom-6">
+		<Typography.H2
+			data-content-reveal-heading
+			class="mt-4 animate-reveal-in border-0 animation-delay-100 fade-in-0 reveal-from-top-90 slide-in-from-bottom-6"
+		>
 			{title}
 		</Typography.H2>
 		{#if description}<Typography.P
 				data-content-reveal-heading
-				class="mx-auto mt-5 max-w-2xl animate-reveal-in text-muted-foreground animation-delay-200 fade-in-0 slide-in-from-bottom-6"
+				class="mx-auto mt-5 max-w-2xl animate-reveal-in text-muted-foreground animation-delay-200 fade-in-0 reveal-from-top-90 slide-in-from-bottom-6"
 			>
 				{description}
 			</Typography.P>{/if}
@@ -36,7 +39,7 @@
 				data-content-reveal-step
 				class={[
 					"relative",
-					"animate-reveal-in fade-in-0 slide-in-from-bottom-6",
+					"animate-reveal-in fade-in-0 reveal-from-top-90 slide-in-from-bottom-6",
 					steps.length === 4
 						? "md:max-lg:nth-[2n]:animation-delay-120 lg:nth-[4n]:animation-delay-360 lg:nth-[4n+2]:animation-delay-120 lg:nth-[4n+3]:animation-delay-240"
 						: steps.length === 3

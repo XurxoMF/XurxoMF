@@ -18,7 +18,12 @@
 </script>
 
 <!-- eslint-disable svelte/no-navigation-without-resolve -- Query-only links keep the current localized pathname and base path. -->
-<Pagination.Root class="animate-reveal-in animation-delay-80 fade-in-0 slide-in-from-bottom-6" count={total} {perPage} page={current}>
+<Pagination.Root
+	class="animate-reveal-in animation-delay-80 fade-in-0 reveal-from-top-90 slide-in-from-bottom-6"
+	count={total}
+	{perPage}
+	page={current}
+>
 	{#snippet children({ pages })}
 		<Pagination.Content>
 			<Pagination.Item>

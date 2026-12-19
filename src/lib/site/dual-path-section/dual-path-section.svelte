@@ -13,19 +13,19 @@
 		<div class="lg:sticky lg:top-24 lg:self-start">
 			<p
 				data-content-reveal-heading
-				class="animate-reveal-in text-sm font-semibold tracking-widest text-primary uppercase fade-in-0 max-lg:slide-in-from-bottom-6 lg:slide-in-from-left-12"
+				class="animate-reveal-in text-sm font-semibold tracking-widest text-primary uppercase fade-in-0 reveal-from-top-90 max-lg:slide-in-from-bottom-6 lg:slide-in-from-left-12"
 			>
 				{kicker}
 			</p>
 			<Typography.H2
 				data-content-reveal-heading
-				class="mt-4 animate-reveal-in border-0 animation-delay-110 fade-in-0 max-lg:slide-in-from-bottom-6 lg:slide-in-from-left-12"
+				class="mt-4 animate-reveal-in border-0 animation-delay-110 fade-in-0 reveal-from-top-90 max-lg:slide-in-from-bottom-6 lg:slide-in-from-left-12"
 			>
 				{title}
 			</Typography.H2>
 			<Typography.P
 				data-content-reveal-heading
-				class="mt-5 animate-reveal-in text-muted-foreground animation-delay-220 fade-in-0 max-lg:slide-in-from-bottom-6 lg:slide-in-from-left-12"
+				class="mt-5 animate-reveal-in text-muted-foreground animation-delay-220 fade-in-0 reveal-from-top-90 max-lg:slide-in-from-bottom-6 lg:slide-in-from-left-12"
 			>
 				{description}
 			</Typography.P>
@@ -34,7 +34,7 @@
 			{#each paths as path (path.title)}
 				<article
 					data-content-reveal-path
-					class="flex animate-reveal-in flex-col rounded-2xl border bg-card p-7 shadow-sm animation-delay-120 fade-in-0 max-lg:slide-in-from-bottom-6 md:nth-[2n]:animation-delay-240 lg:slide-in-from-right-12"
+					class="flex animate-reveal-in flex-col rounded-2xl border bg-card p-7 shadow-sm animation-delay-120 fade-in-0 reveal-from-top-90 max-lg:slide-in-from-bottom-6 md:nth-[2n]:animation-delay-240 lg:slide-in-from-right-12"
 				>
 					<p class="font-mono text-xs tracking-widest text-primary uppercase">{path.label}</p>
 					<h3 class="mt-5 text-2xl font-semibold tracking-tight">{path.title}</h3>

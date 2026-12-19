@@ -26,18 +26,18 @@
 
 	<div data-error-content class="mx-auto w-full max-w-3xl text-center">
 		<p
-			class="animate-reveal-in font-mono text-sm font-semibold tracking-[0.3em] text-primary uppercase fade-in-0 reveal-from-top-92 slide-in-from-bottom-6"
+			class="animate-reveal-in font-mono text-sm font-semibold tracking-[0.3em] text-primary uppercase fade-in-0 reveal-from-top-90 slide-in-from-bottom-6"
 		>
 			Erro {status}
 		</p>
-		<Typography.H1 class="mt-5 animate-reveal-in text-4xl animation-delay-100 fade-in-0 reveal-from-top-92 slide-in-from-bottom-6 sm:text-6xl">
+		<Typography.H1 class="mt-5 animate-reveal-in text-4xl animation-delay-100 fade-in-0 reveal-from-top-90 slide-in-from-bottom-6 sm:text-6xl">
 			{title}
 		</Typography.H1>
-		<Typography.Leading class="mx-auto mt-6 max-w-2xl animate-reveal-in animation-delay-200 fade-in-0 reveal-from-top-92 slide-in-from-bottom-6">
+		<Typography.Leading class="mx-auto mt-6 max-w-2xl animate-reveal-in animation-delay-200 fade-in-0 reveal-from-top-90 slide-in-from-bottom-6">
 			{description}
 		</Typography.Leading>
 
-		<div class="mt-10 flex animate-reveal-in justify-center animation-delay-300 fade-in-0 reveal-from-top-92 slide-in-from-bottom-6">
+		<div class="mt-10 flex animate-reveal-in justify-center animation-delay-300 fade-in-0 reveal-from-top-90 slide-in-from-bottom-6">
 			<a href={resolve(toResolvablePath(localizeHref("/")))} class={Button.rootVariants({ size: "lg" })}>{m.error_back_home()}</a>
 		</div>
 	</div>

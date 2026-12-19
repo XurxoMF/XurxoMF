@@ -44,7 +44,7 @@
 {#snippet heroService(number: string, title: string, detail: string)}
 	<div
 		data-home-hero-service
-		class="grid animate-reveal-in grid-cols-[auto_1fr] gap-4 rounded-2xl border bg-card p-5 text-card-foreground shadow-sm animation-delay-120 fade-in-0 reveal-from-top-92 max-lg:slide-in-from-bottom-6 lg:min-h-28 lg:items-center lg:slide-in-from-right-12"
+		class="grid animate-reveal-in grid-cols-[auto_1fr] gap-4 rounded-2xl border bg-card p-5 text-card-foreground shadow-sm animation-delay-120 fade-in-0 reveal-from-top-90 max-lg:slide-in-from-bottom-6 lg:min-h-28 lg:items-center lg:slide-in-from-right-12"
 	>
 		<span class="font-mono text-sm text-primary">{number}</span>
 		<div>
@@ -55,7 +55,7 @@
 {/snippet}
 
 {#snippet careerEntry(date: string, title: string, organization: string, href: string, description: string, type: string)}
-	<Timeline.Item class="animate-reveal-in fade-in-0 max-lg:slide-in-from-bottom-6 lg:slide-in-from-right-12" role="listitem">
+	<Timeline.Item class="animate-reveal-in fade-in-0 reveal-from-top-90 max-lg:slide-in-from-bottom-6 lg:slide-in-from-right-12" role="listitem">
 		<Timeline.Separator aria-hidden="true" />
 		<Timeline.Content>
 			<div class="flex flex-wrap items-center gap-2">
@@ -73,7 +73,7 @@
 
 {#snippet serviceCard(number: string, service: Service)}
 	<Card.Root
-		class="h-full animate-reveal-in fade-in-0 slide-in-from-bottom-6 sm:max-lg:nth-[2n]:animation-delay-80 lg:nth-[3n]:animation-delay-160 lg:nth-[3n+2]:animation-delay-80"
+		class="h-full animate-reveal-in fade-in-0 reveal-from-top-90 slide-in-from-bottom-6 sm:max-lg:nth-[2n]:animation-delay-80 lg:nth-[3n]:animation-delay-160 lg:nth-[3n+2]:animation-delay-80"
 	>
 		<img src={service.image} alt="" width="1672" height="941" loading="lazy" decoding="async" class="aspect-video w-full object-cover" />
 		<Card.Header>
@@ -98,28 +98,28 @@
 				<Badge.Root
 					data-home-hero-copy
 					variant="success"
-					class="mb-6 animate-reveal-in fade-in-0 reveal-from-top-92 max-lg:slide-in-from-bottom-6 lg:slide-in-from-left-12"
+					class="mb-6 animate-reveal-in fade-in-0 reveal-from-top-90 max-lg:slide-in-from-bottom-6 lg:slide-in-from-left-12"
 				>
 					{m.common_available()}
 				</Badge.Root>
 
 				<Typography.H1
 					data-home-hero-copy
-					class="animate-reveal-in text-5xl tracking-[-0.06em] animation-delay-100 fade-in-0 reveal-from-top-92 max-lg:slide-in-from-bottom-6 sm:text-6xl lg:text-7xl lg:slide-in-from-left-12"
+					class="animate-reveal-in text-5xl tracking-[-0.06em] animation-delay-100 fade-in-0 reveal-from-top-90 max-lg:slide-in-from-bottom-6 sm:text-6xl lg:text-7xl lg:slide-in-from-left-12"
 				>
 					{m.home_hero_title()}
 				</Typography.H1>
 
 				<Typography.Leading
 					data-home-hero-copy
-					class="mt-5 max-w-2xl animate-reveal-in text-2xl font-semibold text-foreground animation-delay-200 fade-in-0 reveal-from-top-92 max-lg:slide-in-from-bottom-6 sm:text-3xl lg:slide-in-from-left-12"
+					class="mt-5 max-w-2xl animate-reveal-in text-2xl font-semibold text-foreground animation-delay-200 fade-in-0 reveal-from-top-90 max-lg:slide-in-from-bottom-6 sm:text-3xl lg:slide-in-from-left-12"
 				>
 					{m.home_hero_lead()}
 				</Typography.Leading>
 
 				<Typography.P
 					data-home-hero-copy
-					class="mt-6 max-w-2xl animate-reveal-in text-lg text-muted-foreground animation-delay-300 fade-in-0 reveal-from-top-92 max-lg:slide-in-from-bottom-6 lg:slide-in-from-left-12"
+					class="mt-6 max-w-2xl animate-reveal-in text-lg text-muted-foreground animation-delay-300 fade-in-0 reveal-from-top-90 max-lg:slide-in-from-bottom-6 lg:slide-in-from-left-12"
 				>
 					{m.home_hero_description()}
 				</Typography.P>
@@ -129,7 +129,7 @@
 						href="#servizos"
 						class={[
 							Button.rootVariants({ size: "lg", class: "transition-colors" }),
-							"animate-reveal-in animation-delay-400 fade-in-0 reveal-from-top-92 max-lg:slide-in-from-bottom-6 lg:slide-in-from-left-12"
+							"animate-reveal-in animation-delay-400 fade-in-0 reveal-from-top-90 max-lg:slide-in-from-bottom-6 lg:slide-in-from-left-12"
 						]}
 					>
 						{m.home_view_services()}
@@ -139,7 +139,7 @@
 						rel="external"
 						class={[
 							Button.rootVariants({ variant: "outline", size: "lg", class: "transition-colors" }),
-							"animate-reveal-in animation-delay-500 fade-in-0 reveal-from-top-92 max-lg:slide-in-from-bottom-6 lg:slide-in-from-left-12"
+							"animate-reveal-in animation-delay-500 fade-in-0 reveal-from-top-90 max-lg:slide-in-from-bottom-6 lg:slide-in-from-left-12"
 						]}
 					>
 						{m.home_contact_me()}
@@ -158,29 +158,31 @@
 			<div class="lg:sticky lg:top-24 lg:self-start">
 				<p
 					data-home-about-heading
-					class="animate-reveal-in text-sm font-semibold tracking-widest text-primary uppercase fade-in-0 max-lg:slide-in-from-bottom-6 lg:slide-in-from-left-12"
+					class="animate-reveal-in text-sm font-semibold tracking-widest text-primary uppercase fade-in-0 reveal-from-top-90 max-lg:slide-in-from-bottom-6 lg:slide-in-from-left-12"
 				>
 					{m.nav_about()}
 				</p>
 				<Typography.H2
 					data-home-about-heading
-					class="mt-4 animate-reveal-in border-0 animation-delay-110 fade-in-0 max-lg:slide-in-from-bottom-6 lg:slide-in-from-left-12"
+					class="mt-4 animate-reveal-in border-0 animation-delay-110 fade-in-0 reveal-from-top-90 max-lg:slide-in-from-bottom-6 lg:slide-in-from-left-12"
 				>
 					{m.home_about_title()}
 				</Typography.H2>
 
 				<div data-home-about-badges class="mt-8 flex flex-wrap gap-2" aria-label={m.home_work_style()}>
-					<Badge.Root class="animate-reveal-in animation-delay-120 fade-in-0 max-lg:slide-in-from-bottom-6 lg:slide-in-from-left-12">
+					<Badge.Root
+						class="animate-reveal-in animation-delay-120 fade-in-0 reveal-from-top-90 max-lg:slide-in-from-bottom-6 lg:slide-in-from-left-12"
+					>
 						{m.home_badge_experience()}
 					</Badge.Root>
 					<Badge.Root
-						class="animate-reveal-in animation-delay-190 fade-in-0 max-lg:slide-in-from-bottom-6 lg:slide-in-from-left-12"
+						class="animate-reveal-in animation-delay-190 fade-in-0 reveal-from-top-90 max-lg:slide-in-from-bottom-6 lg:slide-in-from-left-12"
 						variant="secondary"
 					>
 						{m.home_badge_platforms()}
 					</Badge.Root>
 					<Badge.Root
-						class="animate-reveal-in animation-delay-260 fade-in-0 max-lg:slide-in-from-bottom-6 lg:slide-in-from-left-12"
+						class="animate-reveal-in animation-delay-260 fade-in-0 reveal-from-top-90 max-lg:slide-in-from-bottom-6 lg:slide-in-from-left-12"
 						variant="secondary"
 					>
 						{m.home_badge_clients()}
@@ -191,19 +193,19 @@
 			<div class="max-w-2xl">
 				<Typography.P
 					data-home-about-copy
-					class="mt-5 animate-reveal-in text-muted-foreground animation-delay-240 fade-in-0 max-lg:slide-in-from-bottom-6 lg:slide-in-from-right-12"
+					class="mt-5 animate-reveal-in text-muted-foreground animation-delay-240 fade-in-0 reveal-from-top-90 max-lg:slide-in-from-bottom-6 lg:slide-in-from-right-12"
 				>
 					{m.home_about_paragraph_1()}
 				</Typography.P>
 				<Typography.P
 					data-home-about-copy
-					class="mt-4 animate-reveal-in text-muted-foreground animation-delay-340 fade-in-0 max-lg:slide-in-from-bottom-6 lg:slide-in-from-right-12"
+					class="mt-4 animate-reveal-in text-muted-foreground animation-delay-340 fade-in-0 reveal-from-top-90 max-lg:slide-in-from-bottom-6 lg:slide-in-from-right-12"
 				>
 					{m.home_about_paragraph_2()}
 				</Typography.P>
 				<Typography.P
 					data-home-about-copy
-					class="mt-4 animate-reveal-in text-muted-foreground animation-delay-440 fade-in-0 max-lg:slide-in-from-bottom-6 lg:slide-in-from-right-12"
+					class="mt-4 animate-reveal-in text-muted-foreground animation-delay-440 fade-in-0 reveal-from-top-90 max-lg:slide-in-from-bottom-6 lg:slide-in-from-right-12"
 				>
 					{m.home_about_paragraph_3()}
 				</Typography.P>
@@ -214,19 +216,19 @@
 			<div class="lg:sticky lg:top-24 lg:self-start">
 				<p
 					data-home-career-heading
-					class="animate-reveal-in text-sm font-semibold tracking-widest text-primary uppercase fade-in-0 max-lg:slide-in-from-bottom-6 lg:slide-in-from-left-12"
+					class="animate-reveal-in text-sm font-semibold tracking-widest text-primary uppercase fade-in-0 reveal-from-top-90 max-lg:slide-in-from-bottom-6 lg:slide-in-from-left-12"
 				>
 					{m.home_career_kicker()}
 				</p>
 				<Typography.H2
 					data-home-career-heading
-					class="mt-4 animate-reveal-in border-0 animation-delay-100 fade-in-0 max-lg:slide-in-from-bottom-6 lg:slide-in-from-left-12"
+					class="mt-4 animate-reveal-in border-0 animation-delay-100 fade-in-0 reveal-from-top-90 max-lg:slide-in-from-bottom-6 lg:slide-in-from-left-12"
 				>
 					{m.home_career_title()}
 				</Typography.H2>
 				<Typography.P
 					data-home-career-heading
-					class="mt-4 animate-reveal-in text-muted-foreground animation-delay-200 fade-in-0 max-lg:slide-in-from-bottom-6 lg:slide-in-from-left-12"
+					class="mt-4 animate-reveal-in text-muted-foreground animation-delay-200 fade-in-0 reveal-from-top-90 max-lg:slide-in-from-bottom-6 lg:slide-in-from-left-12"
 				>
 					{m.home_career_description()}
 				</Typography.P>
@@ -284,19 +286,19 @@
 			<div class="max-w-2xl">
 				<p
 					data-home-services-heading
-					class="animate-reveal-in text-sm font-semibold tracking-widest text-primary uppercase fade-in-0 max-lg:slide-in-from-bottom-6 lg:slide-in-from-left-12"
+					class="animate-reveal-in text-sm font-semibold tracking-widest text-primary uppercase fade-in-0 reveal-from-top-90 max-lg:slide-in-from-bottom-6 lg:slide-in-from-left-12"
 				>
 					{m.nav_services()}
 				</p>
 				<Typography.H2
 					data-home-services-heading
-					class="mt-4 animate-reveal-in border-0 animation-delay-100 fade-in-0 max-lg:slide-in-from-bottom-6 lg:slide-in-from-left-12"
+					class="mt-4 animate-reveal-in border-0 animation-delay-100 fade-in-0 reveal-from-top-90 max-lg:slide-in-from-bottom-6 lg:slide-in-from-left-12"
 				>
 					{m.home_services_title()}
 				</Typography.H2>
 				<Typography.P
 					data-home-services-heading
-					class="mt-4 animate-reveal-in text-muted-foreground animation-delay-200 fade-in-0 max-lg:slide-in-from-bottom-6 lg:slide-in-from-left-12"
+					class="mt-4 animate-reveal-in text-muted-foreground animation-delay-200 fade-in-0 reveal-from-top-90 max-lg:slide-in-from-bottom-6 lg:slide-in-from-left-12"
 				>
 					{m.home_services_description()}
 				</Typography.P>
@@ -307,7 +309,7 @@
 				href={resolve(toResolvablePath(localizeHref("/servizos")))}
 				class={[
 					Button.rootVariants({ variant: "outline", class: "transition-colors" }),
-					"animate-reveal-in animation-delay-120 fade-in-0 max-lg:slide-in-from-bottom-6 lg:slide-in-from-right-12"
+					"animate-reveal-in animation-delay-120 fade-in-0 reveal-from-top-90 max-lg:slide-in-from-bottom-6 lg:slide-in-from-right-12"
 				]}
 			>
 				{m.home_all_services()}
@@ -322,7 +324,7 @@
 
 		<Typography.P
 			data-home-services-area
-			class="mt-8 max-w-4xl animate-reveal-in text-muted-foreground animation-delay-240 fade-in-0 slide-in-from-bottom-6"
+			class="mt-8 max-w-4xl animate-reveal-in text-muted-foreground animation-delay-240 fade-in-0 reveal-from-top-90 slide-in-from-bottom-6"
 		>
 			{m.home_service_area()}
 		</Typography.P>
@@ -333,19 +335,19 @@
 			<div class="max-w-2xl">
 				<p
 					data-home-projects-heading
-					class="animate-reveal-in text-sm font-semibold tracking-widest text-primary uppercase fade-in-0 max-lg:slide-in-from-bottom-6 lg:slide-in-from-left-12"
+					class="animate-reveal-in text-sm font-semibold tracking-widest text-primary uppercase fade-in-0 reveal-from-top-90 max-lg:slide-in-from-bottom-6 lg:slide-in-from-left-12"
 				>
 					{m.nav_projects()}
 				</p>
 				<Typography.H2
 					data-home-projects-heading
-					class="mt-4 animate-reveal-in border-0 animation-delay-100 fade-in-0 max-lg:slide-in-from-bottom-6 lg:slide-in-from-left-12"
+					class="mt-4 animate-reveal-in border-0 animation-delay-100 fade-in-0 reveal-from-top-90 max-lg:slide-in-from-bottom-6 lg:slide-in-from-left-12"
 				>
 					{m.home_projects_title()}
 				</Typography.H2>
 				<Typography.P
 					data-home-projects-heading
-					class="mt-4 animate-reveal-in text-muted-foreground animation-delay-200 fade-in-0 max-lg:slide-in-from-bottom-6 lg:slide-in-from-left-12"
+					class="mt-4 animate-reveal-in text-muted-foreground animation-delay-200 fade-in-0 reveal-from-top-90 max-lg:slide-in-from-bottom-6 lg:slide-in-from-left-12"
 				>
 					{m.home_projects_description()}
 				</Typography.P>
@@ -356,7 +358,7 @@
 				href={resolve(toResolvablePath(localizeHref("/proxectos")))}
 				class={[
 					Button.rootVariants({ variant: "outline", class: "transition-colors" }),
-					"animate-reveal-in animation-delay-120 fade-in-0 max-lg:slide-in-from-bottom-6 lg:slide-in-from-right-12"
+					"animate-reveal-in animation-delay-120 fade-in-0 reveal-from-top-90 max-lg:slide-in-from-bottom-6 lg:slide-in-from-right-12"
 				]}
 			>
 				{m.home_all_projects()}
@@ -366,7 +368,7 @@
 		<div data-home-projects-grid class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
 			{#each publicProjects.filter((project) => project.featured).slice(0, 6) as project, index (project.title)}
 				<ProjectCard.Root
-					class="animate-reveal-in fade-in-0 slide-in-from-bottom-6 md:max-lg:nth-[2n]:animation-delay-80 lg:nth-[3n]:animation-delay-160 lg:nth-[3n+2]:animation-delay-80"
+					class="animate-reveal-in fade-in-0 reveal-from-top-90 slide-in-from-bottom-6 md:max-lg:nth-[2n]:animation-delay-80 lg:nth-[3n]:animation-delay-160 lg:nth-[3n+2]:animation-delay-80"
 					{project}
 					number={index + 1}
 				/>

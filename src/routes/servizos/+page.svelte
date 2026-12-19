@@ -27,23 +27,23 @@
 	<section class="py-20 lg:py-28" aria-labelledby="services-heading">
 		<div class="max-w-3xl">
 			<p
-				class="animate-reveal-in text-sm font-semibold tracking-widest text-primary uppercase fade-in-0 reveal-from-top-92 max-lg:slide-in-from-bottom-6 lg:slide-in-from-left-12"
+				class="animate-reveal-in text-sm font-semibold tracking-widest text-primary uppercase fade-in-0 reveal-from-top-90 max-lg:slide-in-from-bottom-6 lg:slide-in-from-left-12"
 			>
 				{m.services_kicker()}
 			</p>
 			<Typography.H1
 				id="services-heading"
-				class="mt-4 animate-reveal-in animation-delay-100 fade-in-0 reveal-from-top-92 max-lg:slide-in-from-bottom-6 lg:slide-in-from-left-12"
+				class="mt-4 animate-reveal-in animation-delay-100 fade-in-0 reveal-from-top-90 max-lg:slide-in-from-bottom-6 lg:slide-in-from-left-12"
 			>
 				{m.services_title()}
 			</Typography.H1>
 			<Typography.Leading
-				class="mt-5 max-w-2xl animate-reveal-in text-muted-foreground animation-delay-200 fade-in-0 reveal-from-top-92 max-lg:slide-in-from-bottom-6 lg:slide-in-from-left-12"
+				class="mt-5 max-w-2xl animate-reveal-in text-muted-foreground animation-delay-200 fade-in-0 reveal-from-top-90 max-lg:slide-in-from-bottom-6 lg:slide-in-from-left-12"
 			>
 				{m.services_description()}
 			</Typography.Leading>
 			<p
-				class="mt-6 animate-reveal-in text-sm font-medium text-muted-foreground animation-delay-300 fade-in-0 reveal-from-top-92 max-lg:slide-in-from-bottom-6 lg:slide-in-from-left-12"
+				class="mt-6 animate-reveal-in text-sm font-medium text-muted-foreground animation-delay-300 fade-in-0 reveal-from-top-90 max-lg:slide-in-from-bottom-6 lg:slide-in-from-left-12"
 			>
 				{m.services_count({ count: total })}
 			</p>
@@ -52,7 +52,7 @@
 		<div id="lista-servizos" class="mt-12 grid scroll-mt-24 gap-6 md:grid-cols-2 lg:grid-cols-3">
 			{#each visibleServices as service, index (service.href)}
 				<Card.Root
-					class="h-full animate-reveal-in fade-in-0 slide-in-from-bottom-6 md:max-lg:nth-[2n]:animation-delay-80 lg:nth-[3n]:animation-delay-160 lg:nth-[3n+2]:animation-delay-80"
+					class="h-full animate-reveal-in fade-in-0 reveal-from-top-90 slide-in-from-bottom-6 md:max-lg:nth-[2n]:animation-delay-80 lg:nth-[3n]:animation-delay-160 lg:nth-[3n+2]:animation-delay-80"
 				>
 					<img src={service.image} alt="" width="1672" height="941" loading="lazy" decoding="async" class="aspect-video w-full object-cover" />
 					<Card.Header>
@@ -73,7 +73,7 @@
 
 		{#if lastPage > 1}
 			<div class="mt-12 grid gap-4 border-t pt-8">
-				<p class="animate-reveal-in text-center text-sm text-muted-foreground fade-in-0 slide-in-from-bottom-6" aria-live="polite">
+				<p class="animate-reveal-in text-center text-sm text-muted-foreground fade-in-0 reveal-from-top-90 slide-in-from-bottom-6" aria-live="polite">
 					{m.services_range({ start: start + 1, end, total })}
 				</p>
 

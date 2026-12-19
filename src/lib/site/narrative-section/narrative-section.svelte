@@ -24,7 +24,7 @@
 			data-content-reveal-copy
 			class={[
 				"text-sm font-semibold tracking-widest text-primary uppercase",
-				"animate-reveal-in fade-in-0 max-lg:slide-in-from-bottom-6",
+				"animate-reveal-in fade-in-0 reveal-from-top-90 max-lg:slide-in-from-bottom-6",
 				reverse ? "lg:slide-in-from-right-12" : "lg:slide-in-from-left-12"
 			]}
 		>
@@ -34,7 +34,7 @@
 			data-content-reveal-copy
 			class={[
 				"mt-4 border-0",
-				"animate-reveal-in animation-delay-100 fade-in-0 max-lg:slide-in-from-bottom-6",
+				"animate-reveal-in animation-delay-100 fade-in-0 reveal-from-top-90 max-lg:slide-in-from-bottom-6",
 				reverse ? "lg:slide-in-from-right-12" : "lg:slide-in-from-left-12"
 			]}
 		>
@@ -45,7 +45,7 @@
 				data-content-reveal-copy
 				class={[
 					index === 0 ? "mt-6 text-lg text-muted-foreground" : "mt-4 text-muted-foreground",
-					"animate-reveal-in fade-in-0 max-lg:slide-in-from-bottom-6",
+					"animate-reveal-in fade-in-0 reveal-from-top-90 max-lg:slide-in-from-bottom-6",
 					reverse ? "lg:slide-in-from-right-12" : "lg:slide-in-from-left-12"
 				]}
 			>
@@ -58,7 +58,7 @@
 		class:lg:order-1={reverse}
 		class={[
 			"overflow-hidden rounded-2xl border shadow-xl",
-			"animate-reveal-in animation-delay-120 fade-in-0 max-lg:slide-in-from-bottom-6",
+			"animate-reveal-in animation-delay-120 fade-in-0 reveal-from-top-90 max-lg:slide-in-from-bottom-6",
 			reverse ? "lg:slide-in-from-left-12" : "lg:slide-in-from-right-12"
 		]}
 	>

@@ -26,19 +26,19 @@
 			<div class="max-w-2xl">
 				<p
 					data-content-reveal-copy
-					class="animate-reveal-in text-sm font-semibold tracking-widest text-primary uppercase fade-in-0 max-lg:slide-in-from-bottom-6 lg:slide-in-from-left-12"
+					class="animate-reveal-in text-sm font-semibold tracking-widest text-primary uppercase fade-in-0 reveal-from-top-90 max-lg:slide-in-from-bottom-6 lg:slide-in-from-left-12"
 				>
 					{m.nav_contact()}
 				</p>
 				<Typography.H2
 					data-content-reveal-copy
-					class="mt-4 animate-reveal-in border-0 animation-delay-100 fade-in-0 max-lg:slide-in-from-bottom-6 lg:slide-in-from-left-12"
+					class="mt-4 animate-reveal-in border-0 animation-delay-100 fade-in-0 reveal-from-top-90 max-lg:slide-in-from-bottom-6 lg:slide-in-from-left-12"
 				>
 					{m.contact_banner_title()}
 				</Typography.H2>
 				<Typography.P
 					data-content-reveal-copy
-					class="mt-4 animate-reveal-in text-muted-foreground animation-delay-200 fade-in-0 max-lg:slide-in-from-bottom-6 lg:slide-in-from-left-12"
+					class="mt-4 animate-reveal-in text-muted-foreground animation-delay-200 fade-in-0 reveal-from-top-90 max-lg:slide-in-from-bottom-6 lg:slide-in-from-left-12"
 				>
 					{m.contact_banner_description()}
 				</Typography.P>
@@ -47,14 +47,14 @@
 			<div>
 				<p
 					data-content-reveal-contact
-					class="animate-reveal-in text-sm font-semibold tracking-widest text-muted-foreground uppercase animation-delay-120 fade-in-0 max-lg:slide-in-from-bottom-6 lg:slide-in-from-right-12"
+					class="animate-reveal-in text-sm font-semibold tracking-widest text-muted-foreground uppercase animation-delay-120 fade-in-0 reveal-from-top-90 max-lg:slide-in-from-bottom-6 lg:slide-in-from-right-12"
 				>
 					{m.layout_direct_contact()}
 				</p>
-				<div class="mt-3 border-y">
+				<div class="mt-3">
 					<a
 						data-content-reveal-contact
-						class="group flex animate-reveal-in flex-col gap-1 py-4 animation-delay-200 fade-in-0 max-lg:slide-in-from-bottom-6 lg:slide-in-from-right-12"
+						class="group flex animate-reveal-in flex-col gap-1 border-t py-4 animation-delay-200 fade-in-0 reveal-from-top-90 max-lg:slide-in-from-bottom-6 lg:slide-in-from-right-12"
 						href={contact.email.href}
 						rel="external"
 					>
@@ -63,7 +63,7 @@
 					</a>
 					<a
 						data-content-reveal-contact
-						class="group flex animate-reveal-in flex-col gap-1 border-t py-4 animation-delay-280 fade-in-0 max-lg:slide-in-from-bottom-6 lg:slide-in-from-right-12"
+						class="group flex animate-reveal-in flex-col gap-1 border-t py-4 animation-delay-280 fade-in-0 reveal-from-top-90 max-lg:slide-in-from-bottom-6 lg:slide-in-from-right-12"
 						href={contact.phone.href}
 						rel="external"
 					>
@@ -72,7 +72,7 @@
 					</a>
 					<a
 						data-content-reveal-contact
-						class="group flex animate-reveal-in flex-col gap-1 border-t py-4 animation-delay-360 fade-in-0 max-lg:slide-in-from-bottom-6 lg:slide-in-from-right-12"
+						class="group flex animate-reveal-in flex-col gap-1 border-t py-4 animation-delay-360 fade-in-0 reveal-from-top-90 max-lg:slide-in-from-bottom-6 lg:slide-in-from-right-12"
 						href={contact.socials.whatsapp.href}
 						target="_blank"
 						rel="external noreferrer"
@@ -85,7 +85,9 @@
 		</Card.Content>
 
 		<Card.Footer class="px-6 py-5 md:px-10">
-			<div class="flex w-full animate-reveal-in flex-col gap-4 fade-in-0 slide-in-from-bottom-6 sm:flex-row sm:items-center sm:justify-between">
+			<div
+				class="flex w-full animate-reveal-in flex-col gap-4 fade-in-0 reveal-from-top-90 slide-in-from-bottom-6 sm:flex-row sm:items-center sm:justify-between"
+			>
 				<p data-content-reveal-social class="text-sm font-medium">{m.contact_socials_title()}</p>
 				<div class="flex flex-wrap gap-2">
 					<a

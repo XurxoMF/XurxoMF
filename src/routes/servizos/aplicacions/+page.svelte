@@ -131,19 +131,25 @@
 
 		<section class="py-20 lg:py-28">
 			<div data-projects-heading class="mx-auto max-w-3xl text-center">
-				<p class="animate-reveal-in text-sm font-semibold tracking-widest text-primary uppercase fade-in-0 slide-in-from-bottom-6">
+				<p class="animate-reveal-in text-sm font-semibold tracking-widest text-primary uppercase fade-in-0 reveal-from-top-90 slide-in-from-bottom-6">
 					{m.service_apps_projects_kicker()}
 				</p>
-				<Typography.H2 class="mt-4 animate-reveal-in border-0 animation-delay-100 fade-in-0 slide-in-from-bottom-6">
+				<Typography.H2 class="mt-4 animate-reveal-in border-0 animation-delay-100 fade-in-0 reveal-from-top-90 slide-in-from-bottom-6">
 					{m.service_apps_projects_title()}
 				</Typography.H2>
-				<Typography.P class="mx-auto mt-5 max-w-2xl animate-reveal-in text-muted-foreground animation-delay-200 fade-in-0 slide-in-from-bottom-6">
+				<Typography.P
+					class="mx-auto mt-5 max-w-2xl animate-reveal-in text-muted-foreground animation-delay-200 fade-in-0 reveal-from-top-90 slide-in-from-bottom-6"
+				>
 					{m.service_apps_projects_description()}
 				</Typography.P>
 			</div>
 			<div data-projects-grid class="mx-auto mt-12 grid max-w-4xl gap-6 md:grid-cols-2">
 				{#each relatedProjects as project, index (project.title)}
-					<ProjectCard.Root class="animate-reveal-in fade-in-0 slide-in-from-bottom-6 md:nth-[2n]:animation-delay-80" {project} number={index + 1} />
+					<ProjectCard.Root
+						class="animate-reveal-in fade-in-0 reveal-from-top-90 slide-in-from-bottom-6 md:nth-[2n]:animation-delay-80"
+						{project}
+						number={index + 1}
+					/>
 				{/each}
 			</div>
 		</section>

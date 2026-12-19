@@ -41,7 +41,7 @@
 			{#if badges}
 				<div
 					data-content-reveal-badges
-					class="mb-7 flex animate-reveal-in flex-wrap gap-2 fade-in-0 reveal-from-top-92 max-lg:slide-in-from-bottom-6 lg:slide-in-from-left-12"
+					class="mb-7 flex animate-reveal-in flex-wrap gap-2 fade-in-0 reveal-from-top-90 max-lg:slide-in-from-bottom-6 lg:slide-in-from-left-12"
 				>
 					{@render badges()}
 				</div>
@@ -49,19 +49,19 @@
 
 			<Typography.H1
 				data-content-reveal
-				class="max-w-3xl animate-reveal-in text-5xl tracking-[-0.055em] text-black animation-delay-100 fade-in-0 reveal-from-top-92 max-lg:slide-in-from-bottom-6 sm:text-6xl lg:text-7xl lg:slide-in-from-left-12 dark:text-white"
+				class="max-w-3xl animate-reveal-in text-5xl tracking-[-0.055em] text-black animation-delay-100 fade-in-0 reveal-from-top-90 max-lg:slide-in-from-bottom-6 sm:text-6xl lg:text-7xl lg:slide-in-from-left-12 dark:text-white"
 			>
 				{title}
 			</Typography.H1>
 			<Typography.Leading
 				data-content-reveal
-				class="mt-6 max-w-2xl animate-reveal-in text-2xl font-semibold text-black animation-delay-200 fade-in-0 reveal-from-top-92 max-lg:slide-in-from-bottom-6 sm:text-4xl lg:slide-in-from-left-12 dark:text-white"
+				class="mt-6 max-w-2xl animate-reveal-in text-2xl font-semibold text-black animation-delay-200 fade-in-0 reveal-from-top-90 max-lg:slide-in-from-bottom-6 sm:text-4xl lg:slide-in-from-left-12 dark:text-white"
 			>
 				{lead}
 			</Typography.Leading>
 			<Typography.P
 				data-content-reveal
-				class="mt-6 max-w-2xl animate-reveal-in text-lg text-black/75 animation-delay-300 fade-in-0 reveal-from-top-92 max-lg:slide-in-from-bottom-6 lg:slide-in-from-left-12 dark:text-white/75"
+				class="mt-6 max-w-2xl animate-reveal-in text-lg text-black/75 animation-delay-300 fade-in-0 reveal-from-top-90 max-lg:slide-in-from-bottom-6 lg:slide-in-from-left-12 dark:text-white/75"
 			>
 				{description}
 			</Typography.P>
@@ -69,7 +69,7 @@
 			{#if actions}
 				<div
 					data-content-reveal-actions
-					class="mt-9 flex animate-reveal-in flex-wrap gap-3 animation-delay-400 fade-in-0 reveal-from-top-92 max-lg:slide-in-from-bottom-6 lg:slide-in-from-left-12"
+					class="mt-9 flex animate-reveal-in flex-wrap gap-3 animation-delay-400 fade-in-0 reveal-from-top-90 max-lg:slide-in-from-bottom-6 lg:slide-in-from-left-12"
 				>
 					{@render actions()}
 				</div>
