@@ -1,6 +1,6 @@
 <script lang="ts">
 	import SeoHead from "#lib/seo-head.svelte";
-	import { AlertInfoIcon, CheckIcon, FolderIcon, LiveIcon, PreferencesIcon } from "#lib/icons.ts";
+	import { AlertInfoIcon, CheckIcon, FolderIcon, PreferencesIcon } from "#lib/icons.ts";
 	import * as m from "#lib/paraglide/messages.js";
 
 	import * as ContactBanner from "#lib/site/contact-banner/index.ts";
@@ -9,6 +9,7 @@
 	import * as FactsStrip from "#lib/site/facts-strip/index.ts";
 	import * as FeatureCard from "#lib/site/feature-card/index.ts";
 	import * as ProblemSection from "#lib/site/problem-section/index.ts";
+	import * as ProjectChangeBanner from "#lib/site/project-change-banner/index.ts";
 	import * as WorkflowSection from "#lib/site/workflow-section/index.ts";
 	import * as WtflowBanner from "#lib/site/wtflow-banner/index.ts";
 	import * as Badge from "#lib/components/ui/badge/index.ts";
@@ -18,7 +19,7 @@
 {#snippet heroBadges()}
 	<Badge.Root variant="secondary">{m.detail_badge_project()}</Badge.Root>
 	<Badge.Root variant="secondary">{m.detail_type_web()}</Badge.Root>
-	<Badge.Root variant="success"><LiveIcon aria-hidden="true" />{m.common_web_production()}</Badge.Root>
+	<Badge.Root variant="warning">{m.project_change_partial_status()}</Badge.Root>
 {/snippet}
 
 {#snippet heroActions()}
@@ -30,6 +31,7 @@
 <SeoHead title={m.aser_meta_title()} description={m.aser_meta_description()} image="/images/projects/asergalicia-formacion/hero.webp" />
 
 <div class="overflow-x-clip">
+	<ProjectChangeBanner.Root variant="partial" />
 	<DetailHero.Root
 		image="/images/projects/asergalicia-formacion/hero.webp"
 		imagePosition="35% top"
@@ -44,7 +46,7 @@
 		<FactsStrip.Root
 			facts={[
 				{ label: m.vsl_type_label(), value: m.aser_badge_training() },
-				{ label: m.vsl_status_label(), value: m.common_web_production() },
+				{ label: m.vsl_status_label(), value: m.project_change_partial_status() },
 				{ label: "Base", value: "WordPress" },
 				{ label: m.vsl_platforms_label(), value: m.aser_audience_companies_title() }
 			]}

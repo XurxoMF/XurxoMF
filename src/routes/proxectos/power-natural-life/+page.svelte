@@ -8,22 +8,16 @@
 	import * as DualPathSection from "#lib/site/dual-path-section/index.ts";
 	import * as FactsStrip from "#lib/site/facts-strip/index.ts";
 	import * as ProblemSection from "#lib/site/problem-section/index.ts";
+	import * as ProjectChangeBanner from "#lib/site/project-change-banner/index.ts";
 	import * as WorkflowSection from "#lib/site/workflow-section/index.ts";
 	import * as Badge from "#lib/components/ui/badge/index.ts";
-	import * as Button from "#lib/components/ui/button/index.ts";
 	import * as Card from "#lib/components/ui/card/index.ts";
 </script>
 
 {#snippet heroBadges()}
 	<Badge.Root variant="secondary">{m.detail_badge_project()}</Badge.Root>
 	<Badge.Root variant="secondary">{m.detail_type_web()}</Badge.Root>
-	<Badge.Root variant="success">{m.common_web_production()}</Badge.Root>
-{/snippet}
-
-{#snippet heroActions()}
-	<a href="https://powernaturallife.com/" target="_blank" rel="external noreferrer" class={Button.rootVariants({ size: "lg" })}>
-		{m.power_natural_life_action()}
-	</a>
+	<Badge.Root variant="danger">{m.project_change_major_status()}</Badge.Root>
 {/snippet}
 
 <SeoHead
@@ -33,6 +27,7 @@
 />
 
 <div class="overflow-x-clip">
+	<ProjectChangeBanner.Root variant="major" />
 	<DetailHero.Root
 		image="/images/projects/power-natural-life/hero.webp"
 		imagePosition="35% center"
@@ -40,14 +35,13 @@
 		lead={m.power_natural_life_hero_lead()}
 		description={m.power_natural_life_hero_description()}
 		badges={heroBadges}
-		actions={heroActions}
 	/>
 
 	<div class="mx-auto w-full max-w-6xl px-6">
 		<FactsStrip.Root
 			facts={[
 				{ label: m.vsl_type_label(), value: m.power_natural_life_badge_store() },
-				{ label: m.vsl_status_label(), value: m.common_web_production() },
+				{ label: m.vsl_status_label(), value: m.project_change_major_status() },
 				{ label: "Base", value: "Shopify" },
 				{ label: m.vsl_platforms_label(), value: "Web" }
 			]}

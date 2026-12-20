@@ -130,7 +130,7 @@ export const projects: Project[] = [
 			height: 1079
 		},
 		href: "/proxectos/power-natural-life",
-		externalLinks: [{ label: "Web", href: "https://powernaturallife.com/" }],
+		externalLinks: [],
 		featured: true
 	},
 	{

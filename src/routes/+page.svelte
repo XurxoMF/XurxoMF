@@ -54,7 +54,7 @@
 	</div>
 {/snippet}
 
-{#snippet careerEntry(date: string, title: string, organization: string, href: string, description: string, type: string)}
+{#snippet careerEntry(date: string, title: string, organization: string, href: string | undefined, description: string, type: string)}
 	<Timeline.Item class="animate-reveal-in fade-in-0 reveal-from-top-90 max-lg:slide-in-from-bottom-6 lg:slide-in-from-right-12" role="listitem">
 		<Timeline.Separator aria-hidden="true" />
 		<Timeline.Content>
@@ -63,9 +63,13 @@
 				<Badge.Root variant="outline">{type}</Badge.Root>
 			</div>
 			<Timeline.Title>{title}</Timeline.Title>
-			<a {href} target="_blank" rel="external noreferrer" class="w-fit text-sm font-medium text-primary hover:underline">
-				{organization}
-			</a>
+			{#if href}
+				<a {href} target="_blank" rel="external noreferrer" class="w-fit text-sm font-medium text-primary hover:underline">
+					{organization}
+				</a>
+			{:else}
+				<span class="text-sm font-medium">{organization}</span>
+			{/if}
 			<Timeline.Description>{description}</Timeline.Description>
 		</Timeline.Content>
 	</Timeline.Item>
@@ -248,7 +252,7 @@
 						m.career_power_date(),
 						m.career_it_web_title(),
 						"Power Natural Life",
-						"https://powernaturallife.com",
+						undefined,
 						m.career_power_description(),
 						m.career_experience()
 					)}
