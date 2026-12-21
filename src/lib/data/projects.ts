@@ -58,7 +58,7 @@ export const projects: Project[] = [
 			{ label: "Wiki", href: "https://github.com/XurxoMF/vsds/wiki" },
 			{ label: "Docker Hub", href: "https://hub.docker.com/r/xurxomf/vsds" }
 		],
-		featured: false
+		featured: true
 	},
 	{
 		title: "xvelte",
@@ -89,7 +89,7 @@ export const projects: Project[] = [
 		},
 		href: "/proxectos/gallaecia-dots",
 		externalLinks: [{ label: "GitHub", href: "https://github.com/XurxoMF/gallaecia-dots" }],
-		featured: false
+		featured: true
 	},
 	{
 		title: "Liporca",
@@ -117,7 +117,7 @@ export const projects: Project[] = [
 		},
 		href: "/proxectos/asergalicia-formacion",
 		externalLinks: [{ label: "Web", href: "https://asergaliciaformacion.com/" }],
-		featured: true
+		featured: false
 	},
 	{
 		title: "Power Natural Life",
@@ -131,7 +131,7 @@ export const projects: Project[] = [
 		},
 		href: "/proxectos/power-natural-life",
 		externalLinks: [],
-		featured: true
+		featured: false
 	},
 	{
 		title: "Mary Varela",
